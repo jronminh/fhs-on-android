@@ -12,7 +12,8 @@ Sections 13.1 to 13.3 are enough if you want to redirect a few files for an
 ordinary program. From Section 13.4 one process controls another at each
 system call. That is the hardest material in Part III and can be left for a
 second reading. The tracer is short enough to print whole, and we take it a
-few lines at a time.
+few lines at a time. Section 13.7 is for the curious. It makes the tracer
+faster by changing machine code, and nothing later depends on it.
 
 ## Contents
 
@@ -22,6 +23,7 @@ few lines at a time.
 - [13.4 Following a program with ptrace](13.4-ptrace.md)
 - [13.5 Redirecting a file from the tracer](13.5-redirecting-paths.md)
 - [13.6 Answering a call that the app filter rejects](13.6-rejected-calls.md)
+- [13.7 Avoiding a stop by changing the code in memory](13.7-patching-calls.md)
 
 Earlier guide: [A preloaded library](../../_draft/recipes/preload-shim.md), [the tracer](../../_draft/methods/tracer.md)
 

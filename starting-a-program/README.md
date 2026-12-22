@@ -40,7 +40,7 @@ says what we expect.
 | Build a program from its source, or put one in an app | Chapter 10 | The Android NDK, a Debian cross compiler, and SDK tools for the app |
 | Start an unmodified program with a chosen loader | Chapter 11 | A C compiler for the last two sections |
 | Edit the names a package contains | Chapter 12 | A tool that edits ELF files |
-| Leave the program alone and redirect its requests | Chapter 13 | A C compiler, and SDK tools for the last section |
+| Leave the program alone and redirect its requests | Chapter 13 | A C compiler, and SDK tools for Section 13.6 |
 | Give the program a root directory of its own | Chapter 14 | A root shell for most exercises |
 | Satisfy a program that asks about users and owners | Chapter 15 | A root shell for some exercises |
 | Install a Debian base system | Chapter 16 | Debian on the computer, and whatever the chosen way of starting it requires |
@@ -52,7 +52,7 @@ first use. You can return to the rest when you need it.
 
 ## Contents
 
-Chapter 10 has been drafted. The sections of the other chapters are outlines,
+Chapter 10 and Sections 11.1 to 11.4 have been drafted. The rest are outlines,
 and most of them name the question they will answer.
 
 ### [10. Rebuilding for Android and shipping native code in an APK](10-rebuilding-for-android/README.md)
@@ -65,14 +65,14 @@ and most of them name the question they will answer.
 - [10.6 Packaging the program in an APK](10-rebuilding-for-android/10.6-apk.md)
 - [10.7 What survives an app update or removal](10-rebuilding-for-android/10.7-app-updates.md)
 
-### [11. The loader, libraries and the first instruction](11-loader-and-libraries/README.md)
+### [11. The glibc loader](11-glibc-loader/README.md)
 
-- [11.1 From execve to the first instruction](11-loader-and-libraries/11.1-from-execve.md)
-- [11.2 How the loader finds libraries](11-loader-and-libraries/11.2-library-search.md)
-- [11.3 A launcher that reads the interpreter from the program](11-loader-and-libraries/11.3-general-launcher.md)
-- [11.4 Programs that start other programs](11-loader-and-libraries/11.4-child-programs.md)
-- [11.5 Programs without a loader](11-loader-and-libraries/11.5-static-programs.md)
-- [11.6 Starting a program when execve is refused](11-loader-and-libraries/11.6-refused-execve.md)
+- [11.1 From execve to the first instruction](11-glibc-loader/11.1-from-execve.md)
+- [11.2 How the loader finds libraries](11-glibc-loader/11.2-library-search.md)
+- [11.3 A launcher that reads the interpreter from the program](11-glibc-loader/11.3-general-launcher.md)
+- [11.4 Programs that start other programs](11-glibc-loader/11.4-child-programs.md)
+- [11.5 Programs without a loader](11-glibc-loader/11.5-static-programs.md)
+- [11.6 Starting a program when execve is refused](11-glibc-loader/11.6-refused-execve.md)
 
 ### [12. Changing paths in a package](12-changing-paths/README.md)
 
@@ -90,6 +90,7 @@ and most of them name the question they will answer.
 - [13.4 Following a program with ptrace](13-interception-and-tracing/13.4-ptrace.md)
 - [13.5 Redirecting a file from the tracer](13-interception-and-tracing/13.5-redirecting-paths.md)
 - [13.6 Answering a call that the app filter rejects](13-interception-and-tracing/13.6-rejected-calls.md)
+- [13.7 Avoiding a stop by changing the code in memory](13-interception-and-tracing/13.7-patching-calls.md)
 
 ### [14. Changing the root with chroot, mount namespaces and virtual machines](14-changing-the-root/README.md)
 

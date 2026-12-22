@@ -120,7 +120,29 @@ Android already supply, and when should we build a tree or adapt the program?
 - [x] Stop apologizing for C. Print the code, point to one or two lines worth a
   closer look, explain what they do and not the syntax, and suggest a change
   whose result we have seen. Follow this from Chapter 11 onwards.
-- [ ] Review Chapter 10 before drafting Chapter 11.
+- [ ] Review Chapter 10.
+- [ ] Replace the city temperature example with one closer to general
+  programming. The owner leans towards a very simple one, a "hello world" that
+  uses the hierarchy. The details are not settled.
+  - Proposed, not yet approved: `hello` with `/etc/hello.conf`,
+    `/usr/share/hello/greeting`, a run count in `/var/lib/hello/count` and a
+    call to `/usr/bin/grep`. Try it in one section of Part I and in Chapter 6
+    before changing the rest.
+  - It should keep a configuration file, installed data, state between runs
+    and a call to another command by absolute name. The numeric sort and the
+    name with a space can go.
+  - About 38 files use the present example, mostly Sections 8.1, 8.5, 9.5 and
+    9.6 and Chapter 10. Part I hardly uses it.
+  - Rerun the printed blocks of Chapters 6 to 11 afterwards. The test app
+    needs a new name, so ask before installing it.
+- [x] Draft Sections 11.1 to 11.4 with small examples suggested by the results
+  in dn-runtime and deb-native. [LG G8 runs](appendices/glibc-loader.md).
+- [ ] Draft Sections 11.5 and 11.6. They need the test app, so ask before
+  installing it.
+- [ ] Draft Section 13.7 from the dn-runtime work on patching system calls in
+  memory. Choose the smallest example and measure it again on the LG G8.
+- [ ] Eight links from `_draft` to files of the old deb-native repository return
+  404. The files are not in dn-runtime.
 - [ ] In Part III let a reader choose one method. Give Chapters 10 to 14
   common example programs, such as `city-report` and `first-block`.
 - [x] Review Chapters 6 to 8 and Sections 9.3, 9.5 and 9.6.

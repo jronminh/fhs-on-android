@@ -1,4 +1,4 @@
-# 11. The loader, libraries and the first instruction
+# 11. The glibc loader
 
 In Part II we started each Debian program by naming its loader. This
 chapter looks at what the loader does and how far that arrangement can be

@@ -49,7 +49,8 @@ several working systems.
 ## Contents
 
 Part I contains the first five chapters. Part II follows a reporting
-program through Chapters 6 to 9. Part III has Chapter 10 and an outline of the rest.
+program through Chapters 6 to 9. Part III has Chapter 10,
+half of Chapter 11 and an outline of the rest.
 Links in later parts open material from the earlier guide. The
 [draft log](TODO.md) tracks the rewrite.
 
@@ -71,7 +72,7 @@ Links in later parts open material from the earlier guide. The
 ### [Part III — Starting a program](starting-a-program/README.md)
 
 10. [Rebuilding for Android and shipping native code in an APK](starting-a-program/10-rebuilding-for-android/README.md)
-11. [The loader, libraries and the first instruction](starting-a-program/11-loader-and-libraries/README.md)
+11. [The glibc loader](starting-a-program/11-glibc-loader/README.md)
 12. [Changing paths in a package](starting-a-program/12-changing-paths/README.md)
 13. [Intercepting library calls and tracing system calls](starting-a-program/13-interception-and-tracing/README.md)
 14. [Changing the root with chroot, mount namespaces and virtual machines](starting-a-program/14-changing-the-root/README.md)
@@ -111,7 +112,8 @@ Links in later parts open material from the earlier guide. The
   [a three-command pipeline](appendices/debian-pipeline.md),
   [two places for a tree](appendices/storage-places.md) and
   [replacing a tree](appendices/rebuild-tree.md)
-- Part III experiments — [rebuilding small programs](appendices/rebuild.md)
+- Part III experiments — [rebuilding small programs](appendices/rebuild.md) and
+  [the glibc loader](appendices/glibc-loader.md)
 
 - [Recipes](_draft/recipes/README.md) and [annotated examples](_draft/reference/examples.md)
 - [Failure catalogue](_draft/reference/limits.md)
