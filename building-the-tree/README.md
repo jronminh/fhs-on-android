@@ -30,45 +30,45 @@ so that the next report begins where the last one ended?
 
 ## Contents
 
-### [5. A tree made from Android's own tools](05-android-tools/README.md)
+### [6. A tree made from Android's own tools](06-android-tools/README.md)
 
-- [5.1 Files required by the reporting program](05-android-tools/5.1-program-inventory.md)
-- [5.2 Inspecting the Android shell and available commands](05-android-tools/5.2-android-commands.md)
-- [5.3 Laying out commands, configuration and state](05-android-tools/5.3-directory-layout.md)
-- [5.4 Locating the tree from an entry script](05-android-tools/5.4-entry-script.md)
-- [5.5 Running the report twice and checking the cursor](05-android-tools/5.5-second-run.md)
+- [6.1 Files required by the reporting program](06-android-tools/6.1-program-inventory.md)
+- [6.2 Inspecting the Android shell and available commands](06-android-tools/6.2-android-commands.md)
+- [6.3 Laying out commands, configuration and state](06-android-tools/6.3-directory-layout.md)
+- [6.4 Locating the tree from an entry script](06-android-tools/6.4-entry-script.md)
+- [6.5 Running the report twice and checking the cursor](06-android-tools/6.5-second-run.md)
 
-### [6. Bringing a glibc userspace to the phone](06-glibc-userspace/README.md)
+### [7. Bringing a glibc userspace to the phone](07-glibc-userspace/README.md)
 
-- [6.1 Matching the target architecture and ABI](06-glibc-userspace/6.1-target-abi.md)
-- [6.2 Selecting the executable, loader and shared libraries](06-glibc-userspace/6.2-runtime-files.md)
-- [6.3 Placing libraries and preserving symbolic links](06-glibc-userspace/6.3-library-layout.md)
-- [6.4 Supplying configuration, templates and writable directories](06-glibc-userspace/6.4-data-files.md)
-- [6.5 Checking a minimal glibc tree on the device](06-glibc-userspace/6.5-verify-tree.md)
+- [7.1 Matching the target architecture and ABI](07-glibc-userspace/7.1-target-abi.md)
+- [7.2 Selecting the executable, loader and shared libraries](07-glibc-userspace/7.2-runtime-files.md)
+- [7.3 Placing libraries and preserving symbolic links](07-glibc-userspace/7.3-library-layout.md)
+- [7.4 Supplying configuration, templates and writable directories](07-glibc-userspace/7.4-data-files.md)
+- [7.5 Checking a minimal glibc tree on the device](07-glibc-userspace/7.5-verify-tree.md)
 
-### [7. Building a small working userspace](07-small-working-userspace/README.md)
+### [8. Building a small working userspace](08-small-working-userspace/README.md)
 
-- [7.1 Choosing programs for a pipeline](07-small-working-userspace/7.1-programs.md)
-- [7.2 Assembling the executables and their shared libraries](07-small-working-userspace/7.2-dependencies.md)
-- [7.3 Finding a command and starting it](07-small-working-userspace/7.3-command-search.md)
-- [7.4 Providing a launcher for each command](07-small-working-userspace/7.4-launchers.md)
-- [7.5 Passing readings through a pipe](07-small-working-userspace/7.5-pipeline.md)
+- [8.1 Choosing programs for a pipeline](08-small-working-userspace/8.1-programs.md)
+- [8.2 Assembling the executables and their shared libraries](08-small-working-userspace/8.2-dependencies.md)
+- [8.3 Finding a command and starting it](08-small-working-userspace/8.3-command-search.md)
+- [8.4 Providing a launcher for each command](08-small-working-userspace/8.4-launchers.md)
+- [8.5 Passing readings through a pipe](08-small-working-userspace/8.5-pipeline.md)
 
-### [8. Installing a Debian base system](08-debian-base-system/README.md)
+### [9. Installing a Debian base system](09-debian-base-system/README.md)
 
-- [8.1 Choosing a Debian release, architecture and base packages](08-debian-base-system/8.1-base-packages.md)
-- [8.2 Preparing the first stage with debootstrap](08-debian-base-system/8.2-first-stage.md)
-- [8.3 Transferring the tree and preserving file metadata](08-debian-base-system/8.3-transfer.md)
-- [8.4 Completing package configuration on the device](08-debian-base-system/8.4-second-stage.md)
-- [8.5 Installing and testing an additional package with APT](08-debian-base-system/8.5-package-test.md)
+- [9.1 Choosing a Debian release, architecture and base packages](09-debian-base-system/9.1-base-packages.md)
+- [9.2 Preparing the first stage with debootstrap](09-debian-base-system/9.2-first-stage.md)
+- [9.3 Transferring the tree and preserving file metadata](09-debian-base-system/9.3-transfer.md)
+- [9.4 Completing package configuration on the device](09-debian-base-system/9.4-second-stage.md)
+- [9.5 Installing and testing an additional package with APT](09-debian-base-system/9.5-package-test.md)
 
-### [9. Storage locations and persistence across updates](09-storage-and-persistence/README.md)
+### [10. Storage locations and persistence across updates](10-storage-and-persistence/README.md)
 
-- [9.1 Storage available to apps, the ADB shell and root](09-storage-and-persistence/9.1-storage-locations.md)
-- [9.2 Ownership, access and execution at the chosen location](09-storage-and-persistence/9.2-ownership.md)
-- [9.3 Separating installed files from configuration and state](09-storage-and-persistence/9.3-persistent-state.md)
-- [9.4 What survives a reboot, an app update or a system update](09-storage-and-persistence/9.4-updates.md)
-- [9.5 Rebuilding the tree and resuming a report](09-storage-and-persistence/9.5-recovery.md)
+- [10.1 Storage available to apps, the ADB shell and root](10-storage-and-persistence/10.1-storage-locations.md)
+- [10.2 Ownership, access and execution at the chosen location](10-storage-and-persistence/10.2-ownership.md)
+- [10.3 Separating installed files from configuration and state](10-storage-and-persistence/10.3-persistent-state.md)
+- [10.4 What survives a reboot, an app update or a system update](10-storage-and-persistence/10.4-updates.md)
+- [10.5 Rebuilding the tree and resuming a report](10-storage-and-persistence/10.5-recovery.md)
 
 ---
 

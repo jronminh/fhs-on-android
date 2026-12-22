@@ -1,6 +1,6 @@
 # Three Debian commands in an Android shell
 
-This record accompanies [Chapter 7](../building-the-tree/07-small-working-userspace/README.md).
+This record accompanies [Chapter 8](../building-the-tree/08-small-working-userspace/README.md).
 We compared two ways of launching the same executables on a Galaxy
 S21 FE, then repeated the device commands from the chapter in a fresh
 directory.
@@ -18,7 +18,7 @@ directory.
 
 We used the [Debian trixie arm64 indexes](debian-dash.md#obtaining-the-packages)
 and extracted the files with `dpkg-deb -x`. The table lists the
-selected regular files. Section 7.2 also preserves the library links.
+selected regular files. Section 8.2 also preserves the library links.
 
 | Package | Revision | Files selected |
 | --- | --- | --- |
@@ -42,8 +42,8 @@ from the host's `small` directory and from the device's `$S` directory.
 ## Command search
 
 We first invoked each utility with the loader directly. We then compared
-the two search paths in [Section 7.3](../building-the-tree/07-small-working-userspace/7.3-command-search.md)
-and [Section 7.4](../building-the-tree/07-small-working-userspace/7.4-launchers.md).
+the two search paths in [Section 8.3](../building-the-tree/08-small-working-userspace/8.3-command-search.md)
+and [Section 8.4](../building-the-tree/08-small-working-userspace/8.4-launchers.md).
 The table abbreviates each installation path as `$S`.
 
 | Invocation | grep | sort |
@@ -56,7 +56,7 @@ The table abbreviates each installation path as `$S`.
 
 ## Pipeline results
 
-Both runs of [Section 7.5](../building-the-tree/07-small-working-userspace/7.5-pipeline.md)
+Both runs of [Section 8.5](../building-the-tree/08-small-working-userspace/8.5-pipeline.md)
 produced exactly these three lines.
 
 ```text

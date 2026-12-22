@@ -44,19 +44,26 @@ Android already supply, and when should we build a tree or adapt the program?
 - [x] Draft the [Part II introduction and outline](building-the-tree/README.md).
   Insert a small working userspace before the Debian base system so readers
   can study command lookup and cooperation separately from package management.
-- [x] Review the Part II outline before drafting Chapter 5.
-- [x] Draft [Chapter 5](building-the-tree/05-android-tools/README.md).
+- [x] Review the Part II outline before drafting Chapter 6.
+- [x] Draft [Chapter 6](building-the-tree/06-android-tools/README.md).
   [S21 FE checks](appendices/android-report.md) reproduced the cursor
   sequence 1, 2, 2, 3 and a missing template left the cursor at 3.
-- [x] Review Chapter 5 before proceeding to the glibc tree.
-- [x] Draft [Chapter 6](building-the-tree/06-glibc-userspace/README.md).
+- [x] Review Chapter 6 before proceeding to the glibc tree.
+- [x] Draft [Chapter 7](building-the-tree/07-glibc-userspace/README.md).
   [Three S21 FE runs](appendices/debian-dash.md) used Debian dash and
   Android sh with the same script and cursor. Each produced 1, 2, 2.
-- [x] Review Chapter 6 and select a three-command pipeline for Chapter 7.
-- [x] Draft [Chapter 7](building-the-tree/07-small-working-userspace/README.md).
+- [x] Review Chapter 7 and select a three-command pipeline for Chapter 8.
+- [x] Draft [Chapter 8](building-the-tree/08-small-working-userspace/README.md).
   [Two S21 FE runs](appendices/debian-pipeline.md) reproduced exit 127
   before the launchers and the expected three sorted readings afterwards.
-- [ ] Review Chapter 7 before preparing the Debian base system in Chapter 8.
+- [x] Add a chapter on the C library at the end of Part I. Renumber the
+  former Chapters 5 to 27 as 6 to 28, with their directories and links.
+- [x] Draft [Chapter 5](what-a-program-expects/05-c-library/README.md).
+  [S21 FE runs](appendices/libc-startup.md) started an empty program from
+  the ADB shell and from a test app. In the app both glibc builds received
+  SIGSYS from set_robust_list. The Bionic build exited with status 0.
+- [x] Review Chapter 5 and the new transition from Section 4.5.
+- [ ] Review Chapter 8 before preparing the Debian base system in Chapter 9.
 - [ ] Review the proposed case studies.
 - [ ] Map each old page to a chapter, reference entry or forwarding page.
   Inventory published paths and cited anchors before moving material back.

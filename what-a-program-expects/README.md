@@ -20,8 +20,10 @@ running as root ([SELinux in Android](https://source.android.com/docs/security/f
 
 The first two chapters examine the layout a program expects and the
 facilities Android provides. The next two examine the process that makes
-a request and the checks that determine its outcome. We will use these
-distinctions in Part II when we choose the contents and location of a tree.
+a request and the checks that determine its outcome. The last examines
+the C library, which stands between most programs and the kernel and
+brings requirements of its own. We will use these distinctions in
+Part II when we choose the contents and location of a tree.
 
 ## Contents
 
@@ -56,6 +58,15 @@ distinctions in Part II when we choose the contents and location of a tree.
 - [4.3 SELinux domains, file labels and access rules](04-kernel-and-android-policy/4.3-selinux.md)
 - [4.4 System call filtering with seccomp](04-kernel-and-android-policy/4.4-seccomp.md)
 - [4.5 Diagnosing a failed operation](04-kernel-and-android-policy/4.5-diagnosing-failures.md)
+
+### [5. The C library and the execution environment](05-c-library/README.md)
+
+- [5.1 The work of a C library](05-c-library/5.1-role-of-libc.md)
+- [5.2 The GNU C Library and the software built on it](05-c-library/5.2-glibc.md)
+- [5.3 Bionic, Android's C library](05-c-library/5.3-bionic.md)
+- [5.4 Source compatibility and binary compatibility](05-c-library/5.4-source-and-binary-compatibility.md)
+- [5.5 System calls made before main](05-c-library/5.5-calls-before-main.md)
+- [5.6 Choosing a C library for a program](05-c-library/5.6-choosing-a-library.md)
 
 ---
 

@@ -1,6 +1,6 @@
 # A reporting tree in the Android shell
 
-This experiment follows [Chapter 5](../building-the-tree/05-android-tools/README.md).
+This experiment follows [Chapter 6](../building-the-tree/06-android-tools/README.md).
 The readings are sample inputs. The observations concern file access,
 report selection and the contents of the cursor.
 
@@ -15,7 +15,7 @@ report selection and the contents of the cursor.
 | Commands | `sh`, `mktemp`, `mkdir`, `cat` and `mv` all resolved under `/system/bin` |
 | Toybox | `0.8.11-android` |
 
-We passed the device-side shell blocks from Sections 5.2 through 5.5
+We passed the device-side shell blocks from Sections 6.2 through 6.5
 in order to one `adb shell -T sh -s` session with `set -e`. The setup
 created a fresh directory under `/data/local/tmp`. The syntax check
 of the installed script succeeded.
@@ -23,7 +23,7 @@ of the installed script succeeded.
 ## Report sequence
 
 We compared standard output with the four expected outputs in
-[Section 5.5](../building-the-tree/05-android-tools/5.5-second-run.md).
+[Section 6.5](../building-the-tree/06-android-tools/6.5-second-run.md).
 All four commands exited successfully.
 
 | Invocation | Condition | Reading or message | Cursor after the run |
@@ -39,7 +39,7 @@ message appeared without a heading.
 ## A missing template
 
 We also tested the case where a reading is ready but the program cannot
-format it. To reproduce the test, continue in the Chapter 5 shell after
+format it. To reproduce the test, continue in the Chapter 6 shell after
 the cursor reaches 3. Use only the sample configuration from the exercise.
 
 ```sh

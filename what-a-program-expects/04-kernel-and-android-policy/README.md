@@ -8,7 +8,7 @@ to the request?
 We use two ways of opening the same file to show how the answers
 affect the result. The [comparison runs](../../appendices/compare-open.md)
 include the C source and observations from an Android device and a
-Linux host. The last section brings the four chapters of Part I
+Linux host. The last section brings the first four chapters
 together in a procedure for investigating a failed operation.
 
 ## Contents

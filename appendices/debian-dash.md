@@ -1,8 +1,8 @@
 # Running Debian dash on the Galaxy S21 FE
 
-This record accompanies [Chapter 6](../building-the-tree/06-glibc-userspace/README.md).
+This record accompanies [Chapter 7](../building-the-tree/07-glibc-userspace/README.md).
 The three installations used the same reporting script from
-[Chapter 5](android-report.md). We left the original cursor at 4 and
+[Chapter 6](android-report.md). We left the original cursor at 4 and
 gave each new tree only the first two input files.
 
 ## Build and device
@@ -42,8 +42,8 @@ apt-get -c apt.conf download dash:arm64 libc6:arm64
 
 Check the versions in the downloaded filenames. A later trixie update
 may supply different revisions. Continue with
-[Section 6.2](../building-the-tree/06-glibc-userspace/6.2-runtime-files.md)
-in this directory. Only the extracted files selected in Section 6.3
+[Section 7.2](../building-the-tree/07-glibc-userspace/7.2-runtime-files.md)
+in this directory. Only the extracted files selected in Section 7.3
 are transferred to the phone.
 
 ## ELF observations
@@ -66,7 +66,7 @@ repeated the file-based transfer into two fresh directories.
 ## Launch and library selection
 
 The following checks use the names in
-[Section 6.5](../building-the-tree/06-glibc-userspace/6.5-verify-tree.md).
+[Section 7.5](../building-the-tree/07-glibc-userspace/7.5-verify-tree.md).
 The paths below abbreviate the new installation directory as `$G`.
 
 | Check | Observation |
