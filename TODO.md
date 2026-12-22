@@ -79,7 +79,29 @@ Android already supply, and when should we build a tree or adapt the program?
   line 30 of the trace, after `set_robust_list` and `rseq`.
 - [x] Review Chapters 2, 4 and 5 after this revision, reading 2.2 to 2.4,
   4.5, 5.1 and 5.6 in sequence.
-- [ ] Review Chapter 8 before preparing the Debian base system in Chapter 9.
+- [x] Move the Debian base system from Chapter 9 to Chapter 16, at the end
+  of Part III. Package scripts call programs by absolute name and change
+  file owners, which the launchers in 8.4 cannot provide. Storage becomes
+  Chapter 9 and ends with a call by absolute name that fails (9.6). Users
+  and ownership move to Chapter 15. Chapters 17 to 28 keep their numbers.
+- [x] Draft Sections 9.3, 9.5 and 9.6. [S21 FE runs](appendices/rebuild-tree.md)
+  repeated the blocks of Chapters 6 to 9 as printed. After replacing the
+  installed files the report resumed at reading 4. Without the cursor it
+  began again at 1. A call to `/usr/bin/grep` failed and the same script
+  with `grep` succeeded.
+- [x] Let each part be read on its own. A part states what it needs, ends
+  with a working result and links back for explanations. Part II has a
+  "Before you begin" section and
+  [prepare-trees.sh](building-the-tree/prepare-trees.sh), which repeats the
+  files of Chapters 6 to 8. After changing either, build the trees both
+  ways and compare them with `diff -r --no-dereference`.
+- [x] State why the book uses Debian, in the introduction to Chapter 7. The
+  main reasons are its stability and its close adherence to the FHS.
+- [ ] In Part III let a reader choose one method. Give Chapters 10 to 14
+  common example programs, such as `city-report` and `first-block`.
+- [x] Review Chapters 6 to 8 and Sections 9.3, 9.5 and 9.6.
+- [ ] Draft Sections 9.1, 9.2 and 9.4. They need the test app, a root shell
+  and one reboot. A system update will be described from sources only.
 - [ ] Review the proposed case studies.
 - [ ] Map each old page to a chapter, reference entry or forwarding page.
   Inventory published paths and cited anchors before moving material back.
