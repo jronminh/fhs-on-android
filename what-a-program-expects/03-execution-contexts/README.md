@@ -14,7 +14,7 @@ identities under which Android applications and shell commands run.
 The final section shows how to record the credentials and security
 settings of a process.
 
-The [Galaxy S21 FE experiments](../../appendices/credentials-s21-fe.md)
+The [device experiments](../../appendices/credentials.md)
 reuse the configuration and Android executable from Chapter 2. The
 owner permission exercise runs in an ordinary ADB shell. We used a
 root shell for the privileged comparison and the app process snapshot.

@@ -30,11 +30,11 @@ Android already supply, and when should we build a tree or adapt the program?
   in 2.4. The sample returned 39 bytes, a missing file failed at open
   (exit 1), and /dev/null returned 0 bytes. All four ELF fields matched.
   The Android layout in 2.5 comes from AOSP build rules.
-- [x] Compare the two AArch64 builds on [Galaxy S21 FE, Android 15](appendices/first-block-s21-fe.md).
+- [x] Compare the two AArch64 builds on [Galaxy S21 FE, Android 15](appendices/first-block.md).
   Reproduce the loader, library and configuration failures separately.
 - [x] Review Chapter 2 together before continuing to Chapter 3.
 - [x] Draft [Chapter 3](what-a-program-expects/03-execution-contexts/README.md)
-  and record the [S21 FE permission checks](appendices/credentials-s21-fe.md).
+  and record the [S21 FE permission checks](appendices/credentials.md).
   The application sample covers process metadata only.
 - [x] Review Chapter 3 together before continuing to Chapter 4.
 - [x] Draft [Chapter 4](what-a-program-expects/04-kernel-and-android-policy/README.md).
@@ -112,13 +112,10 @@ Android already supply, and when should we build a tree or adapt the program?
   to AOSP. Keep the S21 FE for comparison. Chapters name only the Android
   version ("a phone running Android 14"). Models belong in the appendices.
 - [x] Rerun Chapters 6 to 9 on the LG G8.
-- [ ] Rerun the Part I experiments (Chapters 2 to 5) on the LG G8. They need the
-  test app and root, so ask first.
-- [ ] Rename the device in Part I together with that rerun. Chapters 2 to 5
-  still say "Galaxy S21 FE". Write "a phone running Android 14" there, and
-  move models, builds and kernels to the appendices. Also change the Part I
-  line in the README appendix list and the appendix titles that name the
-  S21 FE. Change a page only when its result has been repeated on Android 14.
+- [x] Rerun the Part I experiments (Chapters 2 to 5) on the LG G8. The shell,
+  test app and Magisk results agree with those from the S21 FE.
+- [x] Rename the device in Part I. Chapters 2 to 5 say "a phone running
+  Android 14". Models, builds and kernels are in the appendices.
 - [ ] Review the proposed case studies.
 - [ ] Map each old page to a chapter, reference entry or forwarding page.
   Inventory published paths and cited anchors before moving material back.

@@ -99,8 +99,8 @@ Links in later parts open material from the earlier guide. The
 
 ## Appendices
 
-- Part I experiments on the Galaxy S21 FE — [two builds](appendices/first-block-s21-fe.md),
-  [process credentials](appendices/credentials-s21-fe.md),
+- Part I experiments — [two builds](appendices/first-block.md),
+  [process credentials](appendices/credentials.md),
   [file open requests](appendices/compare-open.md) and
   [startup with two C libraries](appendices/libc-startup.md)
 - Part II experiments — [a reporting tree in the Android shell](appendices/android-report.md),

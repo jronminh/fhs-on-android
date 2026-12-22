@@ -11,8 +11,8 @@ reads a file, watch the requests it makes to the kernel and then inspect
 the executable. To follow it, use a Linux host with a C compiler, GNU
 Binutils and `strace`. No Android device is needed.
 
-The optional [Galaxy S21 FE experiment](../../appendices/first-block-s21-fe.md)
-uses the same source to compare two ARM64 builds on one Android device.
+The optional [device experiment](../../appendices/first-block.md)
+uses the same source to compare two ARM64 builds on one phone.
 
 ## Contents
 

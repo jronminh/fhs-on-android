@@ -6,8 +6,10 @@ changes the result of an otherwise identical request.
 
 ## Test environments
 
-We used the [Galaxy S21 FE from Chapter 2](first-block-s21-fe.md#environment)
-and Debian under WSL. The phone ran Android 15, kernel `5.4.242-30976065-abG990EXXUDGYD4`.
+We used the [LG G8 from Chapter 2](first-block.md#environment) and Debian
+under WSL. The phone ran Android 14, kernel `4.14.355-openela-perf+`. A Samsung
+Galaxy S21 FE with Android 15 and kernel `5.4.242-30976065-abG990EXXUDGYD4`
+gave the same results for every request below.
 The ADB shell reported UID 2000, `CapEff: 0000000000000000`, context
 `u:r:shell:s0` and SELinux enforcing. The directory and file both had
 label `u:object_r:shell_data_file:s0`. The WSL kernel reported
@@ -71,7 +73,7 @@ cc_android="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android
 
 ## Comparison runs
 
-Copy `compare-open` into the [Chapter 2 working directory](first-block-s21-fe.md#launch-results)
+Copy `compare-open` into the [Chapter 2 working directory](first-block.md#launch-results)
 using `adb push`. In the ADB shell, change to that directory and run the following commands.
 
 ```sh
@@ -89,15 +91,13 @@ on its own host.
 | --- | --- | --- | --- |
 | Debian WSL | `compare-open.c` | opened | opened |
 | Debian WSL | `missing.conf` | 2, ENOENT | 2, ENOENT |
-| S21 FE | `tree/etc/example.conf` | opened | 38, ENOSYS |
-| S21 FE | `tree/etc/missing.conf` | 2, ENOENT | 38, ENOSYS |
-| S21 FE | `tree/etc/example.conf/extra` | 20, ENOTDIR | 38, ENOSYS |
+| LG G8 | `tree/etc/example.conf` | opened | 38, ENOSYS |
+| LG G8 | `tree/etc/missing.conf` | 2, ENOENT | 38, ENOSYS |
+| LG G8 | `tree/etc/example.conf/extra` | 20, ENOTDIR | 38, ENOSYS |
 
 ## Directory and file checks
 
-For the phone run we reused the private copy from
-[Chapter 3](credentials-s21-fe.md#selecting-the-owner-bits).
-To reproduce it with a fresh copy in the same working directory, run
+For the phone run we made a fresh copy in the same working directory. Run
 the following in the ordinary ADB shell. Only the new copy and its
 containing directory change mode.
 
@@ -135,7 +135,5 @@ containing directory change mode.
 | 0700 | 0400 | missing.conf | ENOENT | ENOSYS |
 | 0700 | 0400 | example.conf/extra | ENOTDIR | ENOSYS |
 
-The original directory and file retained their device and inode pairs
-(`64814:71981` and `64814:72296`). We verified the final modes as
-`0700` and `0400`. This test did not modify SELinux policy or install
+At the end of the run the modes were `0700` and `0400`. This test did not modify SELinux policy or install
 a seccomp filter.

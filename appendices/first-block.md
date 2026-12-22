@@ -1,18 +1,22 @@
-# Reading one block on the Galaxy S21 FE
+# Reading one block on Android
 
 This record accompanies [Chapter 2](../what-a-program-expects/02-android-kernel-and-userspace/README.md).
 The question was whether two AArch64 builds of the same program could
-read the same file from an Android shell. All device measurements
-come from a single session.
+read the same file from an Android shell.
 
 ## Environment
 
 | Observation | Result |
 | --- | --- |
-| Model and Android build | Samsung Galaxy S21 FE, SM-G990E, Android 15, API 35, AP3A.240905.015.A2 |
-| Kernel and ABI | `5.4.242-30976065-abG990EXXUDGYD4`, `arm64-v8a` |
+| Model and Android build | LG G8, LM-G820N, LineageOS 21 (Android 14, API 34, AP2A.240905.003), `userdebug` build |
+| Kernel and ABI | `4.14.355-openela-perf+`, `arm64-v8a` |
 | ADB shell | UID 2000, `u:r:shell:s0`, SELinux enforcing |
 | Process status | `Seccomp: 0`, `CapEff: 0000000000000000` |
+
+We had earlier run the same tests on a Samsung Galaxy S21 FE, SM-G990E, with
+Android 15 and kernel `5.4.242-30976065-abG990EXXUDGYD4`. The results below
+were the same there, except for the device and inode numbers. That run used
+the loader and library of glibc 2.41-11.
 
 Check the caller before comparing a second run.
 
@@ -34,7 +38,7 @@ uname -r
 On Debian under WSL, use the complete
 [first-block.c](../what-a-program-expects/02-android-kernel-and-userspace/2.2-reading-a-file.md#reading-one-block)
 from Section 2.2. This run used NDK r27c, Debian cross GCC 14.2.0
-and the matching Debian arm64 loader and libc (glibc 2.41-11).
+and the Debian arm64 loader and libc from `libc6` 2.41-12+deb13u5.
 Set `NDK` to the NDK installation directory.
 
 ```sh
@@ -42,8 +46,10 @@ cc="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang
 "$cc" -std=c11 -Wall -Wextra -Werror first-block.c -o android
 aarch64-linux-gnu-gcc -std=c11 -Wall -Wextra -Werror first-block.c -o gnu
 readelf -hldW android gnu | grep -E 'File:|Machine:|interpreter|NEEDED'
-cp -L /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 /usr/aarch64-linux-gnu/lib/libc.so.6 .
 ```
+
+Take `ld-linux-aarch64.so.1` and `libc.so.6` from the extracted package, as
+in the [dash experiment](debian-dash.md#obtaining-the-packages).
 
 | File | Machine | Interpreter | Direct dependencies |
 | --- | --- | --- | --- |
@@ -62,7 +68,7 @@ In the ADB shell, `readlink` gave the following targets.
 
 The shell found no `/lib/ld-linux-aarch64.so.1` or `/etc/example.conf`.
 As a positive control, the two names below returned the same device
-and inode pair, `64814:35500`. The Android build read 56 bytes through
+and inode pair, `66313:708`. The Android build read 56 bytes through
 each name. The pair and byte count are specific to this installation.
 
 ```sh
@@ -74,7 +80,7 @@ stat -c '%d:%i %n' /etc/hosts /system/etc/hosts
 Create a private directory with `mktemp -d /data/local/tmp/foa2.XXXXXX`
 in the ADB shell. From the host, use `adb push` to copy the four files
 (`android`, `gnu`, `ld-linux-aarch64.so.1`, `libc.so.6`) into it under
-those names. In the shell, change to that directory and prepare the input.
+those names. Give the full destination name for each file. In the shell, change to that directory and prepare the input.
 
 ```sh
 chmod 700 android gnu ld-linux-aarch64.so.1

@@ -9,7 +9,7 @@ each C library, from the ADB shell and from an app. The sources are in
 
 | Item | Observation |
 | --- | --- |
-| Device | Samsung SM-G990E, Android 15, kernel `5.4.242-30976065-abG990EXXUDGYD4` |
+| Device | LG G8, LM-G820N, LineageOS 21 (Android 14, API 34), `userdebug` build, kernel `4.14.355-openela-perf+` |
 | Android compiler | NDK r27c, API level 26 |
 | Debian compiler | Cross GCC 14.2.0-19 with glibc 2.41-11 |
 | Debian loader and library on the device | `libc6` 2.41-12+deb13u5, arm64 |
@@ -17,7 +17,12 @@ each C library, from the ADB shell and from an app. The sources are in
 | Caller | UID | SELinux domain | CapEff | Seccomp |
 | --- | --- | --- | --- | --- |
 | ADB shell | 2000 | `shell` | `0000000000000000` | 0 |
-| Test app, target SDK 35 | 10065 | `untrusted_app` | `0000000000000000` | 2 |
+| Test app, target SDK 35 | 10184 | `untrusted_app` | `0000000000000000` | 2 |
+
+We had earlier run the same programs on a Samsung Galaxy S21 FE, SM-G990E, with
+Android 15 and kernel `5.4.242-30976065-abG990EXXUDGYD4`.
+The exit statuses, the calls in the table below and the type sizes were
+the same there.
 
 ## Two builds
 
@@ -129,7 +134,7 @@ uncompressed `Packages` file to [count-libc6.py](libc-startup/count-libc6.py).
 
 ## Limits
 
-These runs cover one device, one Android release, one glibc release and
-programs that exit at once. They do not show which calls a larger
+These runs cover two devices, one Android release on each, one glibc
+release and programs that exit at once. They do not show which calls a larger
 program would have rejected. The shell runs had no seccomp filter, so
 their results describe the kernel and SELinux policy for that caller.
