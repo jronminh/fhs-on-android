@@ -52,6 +52,12 @@ not have a phone on which the program for level 35 fails to start.
 | `city-root-gnu` through the loader | One level too low | not reached | Configuration not found |
 | The same with `EXAMPLE_ROOT` | In the tree | `grep` from `PATH` | Three readings |
 
+We tried two changes to `city-root.c`. With two steps of the loop instead of
+three it looked for `usr/etc/example.conf` in the tree. With `"wc"` as the
+second argument of `execlp`, Android's `/system/bin/grep`, a link to `toybox`,
+ran as `wc`. With the launchers in `PATH` the same build gave the three
+readings.
+
 `city-root` gave the same readings with the launchers in `PATH` and with the
 default `PATH` of the ADB shell, which leads to Android's `grep`.
 

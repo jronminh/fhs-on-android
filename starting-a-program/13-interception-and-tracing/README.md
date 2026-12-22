@@ -6,6 +6,14 @@ library, and outside it, where its system calls can be stopped. The second
 place also lets us return to the app in which a glibc program ended before
 `main`.
 
+## How far to read
+
+Sections 13.1 to 13.3 are enough if you want to redirect a few files for an
+ordinary program. From Section 13.4 one process controls another at each
+system call. That is the hardest material in Part III and can be left for a
+second reading. The tracer is short enough to print whole, and we take it a
+few lines at a time.
+
 ## Contents
 
 - [13.1 Two places to answer a request](13.1-two-places.md)

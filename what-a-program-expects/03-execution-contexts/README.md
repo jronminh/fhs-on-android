@@ -11,8 +11,9 @@ the kernel takes that into account before it answers.
 
 We begin with an ordinary file permission check, then examine the
 identities under which Android applications and shell commands run.
-The final section shows how to record the credentials and security
-settings of a process.
+Section 3.5 shows how to record the credentials and security settings of a
+process. The last two sections ask what a process passes to the programs it
+starts, and how long it can expect to live.
 
 The [device experiments](../../appendices/credentials.md)
 reuse the configuration and Android executable from Chapter 2. The
@@ -26,6 +27,8 @@ root shell for the privileged comparison and the app process snapshot.
 - [3.3 The ADB shell and UID 2000](3.3-adb-shell.md)
 - [3.4 UID 0 and Linux capabilities](3.4-root-and-capabilities.md)
 - [3.5 Inspecting credentials, SELinux context and seccomp status](3.5-inspecting-processes.md)
+- [3.6 When one program starts another](3.6-child-processes.md)
+- [3.7 How long a process lives](3.7-process-lifetime.md)
 
 [Earlier guide](../../_draft/reference/domains.md)
 

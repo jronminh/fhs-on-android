@@ -119,6 +119,10 @@ Both builds of `sizes.c` ran from the ADB shell. Sizes are in bytes.
 | `jmp_buf` | 256 | 312 |
 | `sigset_t` | 8 | 128 |
 
+The same expression, `sizeof(pthread_mutex_t)`, gave 40 when compiled with
+glibc on Debian for x86-64. The compiler had placed 40 in the machine code as a
+constant.
+
 ## Packages that name libc6
 
 We counted the `arm64` index of Debian 13.8, section `main`, downloaded

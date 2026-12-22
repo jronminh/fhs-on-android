@@ -111,6 +111,15 @@ Android already supply, and when should we build a tree or adapt the program?
   [LG G8 runs](appendices/rebuild.md) covered both C libraries in the ADB
   shell, and an app that could start a program from its package but not from
   its private directory. An update kept the configuration and the state.
+- [x] Close Part I with [Section 5.8](what-a-program-expects/05-c-library/5.8-where-to-intervene.md).
+  Part I explains why each kind of method exists. Later chapters recall the
+  idea in a sentence, with a link, before they use it.
+- [x] Give Part I the remaining ideas that later parts need. Section 2.7
+  covers devices, `/proc` and other processes, Section 3.6 child processes
+  and Section 3.7 lifetimes. [Phone results](appendices/processes.md).
+- [x] Stop apologizing for C. Print the code, point to one or two lines worth a
+  closer look, explain what they do and not the syntax, and suggest a change
+  whose result we have seen. Follow this from Chapter 11 onwards.
 - [ ] Review Chapter 10 before drafting Chapter 11.
 - [ ] In Part III let a reader choose one method. Give Chapters 10 to 14
   common example programs, such as `city-report` and `first-block`.

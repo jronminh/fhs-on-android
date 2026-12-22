@@ -5,6 +5,12 @@ it. Package managers in particular expect to be root and to give files away.
 This chapter separates the questions a program can ask about users from the
 powers it needs, and prepares for the package installation in Chapter 16.
 
+## How far to read
+
+Sections 15.1 to 15.3 are the preparation for Chapter 16. Read Section 15.4 if
+you have no root shell, and Section 15.5 if you need `sudo` or a program like
+it.
+
 ## Contents
 
 - [15.1 What a program can ask about its user](15.1-questions.md)

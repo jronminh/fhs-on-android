@@ -5,6 +5,13 @@ the process. If we change that directory, `/usr/bin/grep` can lead into our
 tree without any change to the program. This chapter makes the change and
 examines what else has to be supplied. Some of its exercises need root.
 
+## How far to read
+
+Sections 14.1 to 14.3 are enough to run a program in the tree with a root
+shell. Section 14.3 includes removing the mounts again. Read it to the end
+before you mount anything. Sections 14.4 to 14.6 refine or replace this
+arrangement and can be left for a second reading.
+
 ## Contents
 
 - [14.1 What changing the root directory changes](14.1-process-root.md)

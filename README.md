@@ -22,8 +22,10 @@ a Linux system works. If you could follow
 not you have built it, you have the background you need. You should be
 comfortable in a shell and have installed software on a Linux system.
 
-There are a few short programs in C. The text explains what they do, and
-you need not be able to write them. We introduce system calls, the
+There are a few short programs in C, because C is where a program's
+requests to the kernel can be seen most plainly. You do not have to know
+the language beforehand. We print the code, point to the lines worth a
+closer look and suggest something to change. We introduce system calls, the
 dynamic linker and Android's security mechanisms as we need them. For
 Part I a Linux computer with a compiler is enough. The experiments on an
 Android phone are recorded in the appendices, and repeating them is
@@ -101,7 +103,8 @@ Links in later parts open material from the earlier guide. The
 
 - Part I experiments — [two builds](appendices/first-block.md),
   [process credentials](appendices/credentials.md),
-  [file open requests](appendices/compare-open.md) and
+  [file open requests](appendices/compare-open.md),
+  [other answers and process lifetimes](appendices/processes.md) and
   [startup with two C libraries](appendices/libc-startup.md)
 - Part II experiments — [a reporting tree in the Android shell](appendices/android-report.md),
   [a Debian shell on Android](appendices/debian-dash.md),

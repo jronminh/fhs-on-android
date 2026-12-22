@@ -9,6 +9,12 @@ program is for, and it can limit the first.
 Neither choice changes the absolute names in the source. We therefore treat
 them separately, for every combination of the two.
 
+## How far to read
+
+Sections 10.1 to 10.4 are enough for a program that stays in the ADB shell.
+Sections 10.5 to 10.7 are for one that has to run in an app, and need the
+Android SDK tools as well.
+
 ## Contents
 
 - [10.1 Choosing a C library and a place to run](10.1-two-choices.md)

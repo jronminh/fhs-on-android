@@ -53,6 +53,7 @@ location of a tree.
 - [2.4 Android's C library, dynamic linker and system utilities](02-android-kernel-and-userspace/2.4-android-libraries-and-tools.md)
 - [2.5 The Android filesystem layout](02-android-kernel-and-userspace/2.5-android-filesystem.md)
 - [2.6 Files and interfaces expected by GNU/Linux software](02-android-kernel-and-userspace/2.6-gnu-linux-requirements.md)
+- [2.7 Requests that are not for files on disk](02-android-kernel-and-userspace/2.7-other-answers.md)
 
 ### [3. Execution contexts for apps, the ADB shell and root](03-execution-contexts/README.md)
 
@@ -61,6 +62,8 @@ location of a tree.
 - [3.3 The ADB shell and UID 2000](03-execution-contexts/3.3-adb-shell.md)
 - [3.4 UID 0 and Linux capabilities](03-execution-contexts/3.4-root-and-capabilities.md)
 - [3.5 Inspecting credentials, SELinux context and seccomp status](03-execution-contexts/3.5-inspecting-processes.md)
+- [3.6 When one program starts another](03-execution-contexts/3.6-child-processes.md)
+- [3.7 How long a process lives](03-execution-contexts/3.7-process-lifetime.md)
 
 ### [4. What the kernel and Android policy allow](04-kernel-and-android-policy/README.md)
 
@@ -79,6 +82,7 @@ location of a tree.
 - [5.5 Source compatibility and binary compatibility](05-c-library/5.5-source-and-binary-compatibility.md)
 - [5.6 System calls made before main](05-c-library/5.6-calls-before-main.md)
 - [5.7 Choosing a C library for a program](05-c-library/5.7-choosing-a-library.md)
+- [5.8 Where a request can be changed](05-c-library/5.8-where-to-intervene.md)
 
 ---
 

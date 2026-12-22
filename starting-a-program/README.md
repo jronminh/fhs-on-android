@@ -31,15 +31,24 @@ configuration file
 Part II
 ([Section 9.6](../building-the-tree/09-storage-and-persistence/9.6-absolute-names.md)).
 
-| If you want to | Read |
-| --- | --- |
-| Build a program from its source, or put one in an app | Chapter 10 |
-| Start an unmodified program with a chosen loader | Chapter 11 |
-| Edit the names a package contains | Chapter 12 |
-| Leave the program alone and redirect its requests | Chapter 13 |
-| Give the program a root directory of its own | Chapter 14 |
+All of them use the tree from Part II, a computer and the ADB shell. The last
+column lists what else to prepare. For chapters that are still outlines it
+says what we expect.
+
+| If you want to | Read | You also need |
+| --- | --- | --- |
+| Build a program from its source, or put one in an app | Chapter 10 | The Android NDK, a Debian cross compiler, and SDK tools for the app |
+| Start an unmodified program with a chosen loader | Chapter 11 | A C compiler for the last two sections |
+| Edit the names a package contains | Chapter 12 | A tool that edits ELF files |
+| Leave the program alone and redirect its requests | Chapter 13 | A C compiler, and SDK tools for the last section |
+| Give the program a root directory of its own | Chapter 14 | A root shell for most exercises |
+| Satisfy a program that asks about users and owners | Chapter 15 | A root shell for some exercises |
+| Install a Debian base system | Chapter 16 | Debian on the computer, and whatever the chosen way of starting it requires |
 
 Chapters 15 and 16 are best read in order, after at least Chapter 14.
+
+Each chapter begins with its easier sections and says how far to read for a
+first use. You can return to the rest when you need it.
 
 ## Contents
 

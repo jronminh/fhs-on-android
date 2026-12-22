@@ -5,6 +5,12 @@ by its absolute name. We can edit the name. This chapter does so
 systematically, first in scripts and executables and then in a whole
 package.
 
+## How far to read
+
+Sections 12.1 to 12.3 are enough for a script or a single executable. Go on to
+Sections 12.4 and 12.5 if a name remains that you cannot reach, or if you have
+a whole package to change.
+
 ## Contents
 
 - [12.1 Finding the absolute names in a package](12.1-finding-names.md)
