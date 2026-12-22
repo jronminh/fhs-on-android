@@ -1,78 +1,73 @@
-# TODO - what is measured, what is next
+# FHS on Android — book draft
 
-Two rules for this file:
+Keep FHS at the centre. What does a Linux program expect to find, what does
+Android already supply, and when should we build a tree or adapt the program?
 
-1. **Done means a run.** An item moves here only with a device, an Android
-   version, a date and an output that is in this repository - a page, a row in
-   [evidence](reference/evidence.md), or a line in [examples](reference/examples.md).
-2. **This file does not restate claims.** It points at the page that owns the
-   claim, so there is one owner for every fact.
+## 0. Preserve the guide
 
-## Done, measured
+- [x] Preserve the guide in [`_draft/`](_draft/README.md). [s] Base commit `41aa9de`.
+  [m] On 2026-12-22 all 137 file hashes and relative paths matched after
+  the move, including 50 local files under `_draft/pending/`. Keep those
+  files local. Check with `git check-ignore -v _draft/pending/`.
+- [x] Retain the [old backlog](_draft/TODO.md), [evidence](_draft/reference/evidence.md),
+  [project rules](_draft/AGENTS.md) and [contribution rules](_draft/CONTRIBUTING.md).
 
-| what | where the output lives |
-| --- | --- |
-| `which-loader` on Android 12 and 15: `interp: /system/bin/linker64`; Android 10 has no `readelf`, so it exits 69 instead of guessing "static" | [examples](reference/examples.md) |
-| the shell domain refuses `chroot` (125) and `unshare -Ur` (1) on Android 10, 12 and 15 | [chroot](methods/chroot.md) |
-| root: `uid=0`, `chroot` **ok**, `unshare -Ur` **still refused**, `/dev/kmsg` writable, boot partition 64 MB | [root](tree/root.md) |
-| level 4 with a busybox tree: 1.7 MB, 359 applets, `/system` absent inside | [root](tree/root.md) |
-| level 4 with a glibc tree: 2.1 MB, `Debian GLIBC 2.41` reported from inside, `dash` runs | [chroot](methods/chroot.md) |
-| the three loader states: no loader `ENOENT`, loader at 0644 `EACCES`, 0755 runs | [chroot](methods/chroot.md#the-two-loader-states-that-come-first) |
-| a path shim maps a name but a static binary still sees the host; a symbol-level identity answers `getuid` but not `fchownat` | [examples](reference/examples.md) |
-| a rootless tree of commands (72 KB), a busybox chroot (1.7 MB) and a glibc chroot (2.1 MB), each as a recipe with an undo | [recipes](recipes/README.md) |
-| a Debian arm64 userland on a host: 64 s and 225 MB with `debootstrap --foreign` | [recipes/ingredients-debian.md](recipes/ingredients-debian.md) |
-| a full Debian tree under `chroot`: 78 packages configured, `apt-get install figlet` works | [recipes/debian-chroot-full.md](recipes/debian-chroot-full.md) |
-| a program cross-built on the host runs inside the tree | [recipes/cross-build.md](recipes/cross-build.md) |
-| one busybox farm, one service with verbs, one supervisor - each run on Android 10, 12 and 15 | [recipes](recipes/README.md) |
-| a raw syscall site patched on disk and at load, in a chroot tree | [recipes/patch-syscall-site.md](recipes/patch-syscall-site.md) |
-| shared memory via `memfd` on a kernel with no SysV IPC, on all three phones | [recipes/memfd-shared-segment.md](recipes/memfd-shared-segment.md) |
-| deleting a tree while `/dev` was bound into it took a rooted phone off USB; `/dev` was rebuilt by the reboot (413 entries) | [tree/root.md](tree/root.md#deleting-a-tree-safely); the rule is in [AGENTS](AGENTS.md) |
-| two checks on every push: every internal link and anchor resolves, `sh -n` passes on the nine shell examples, `gcc -fsyntax-only` on the two C files | [checks.yml](.github/workflows/checks.yml) |
+## 1. Agree on the reading order — in review
 
-## Next, in suggested order
+- [x] Draft the [preface and contents](README.md) with links to the earlier guide.
+- [x] Use the part title as its directory name. Give each chapter a
+  directory and each section a Markdown file. Number chapters
+  continuously across parts.
+- [x] Draft the [Part I introduction and outline](what-a-program-expects/README.md).
+- [x] Create four chapter indexes and twenty section stubs for Part I.
+- [ ] Draft and review section 1.1 before expanding Chapter 1.
+- [ ] Review the proposed case studies.
+- [ ] Map each old page to a chapter, reference entry or forwarding page.
+  Inventory published paths and cited anchors before moving material back.
+- [ ] Choose one sample chapter and review it together before expanding.
+  Check that it reads in sequence and answers a standalone lookup.
 
-### 1. Own the libc
+## 2. Rebuild the guide chapter by chapter
 
-Build glibc from source on a Linux host (the LFS bootstrap), then run it under
-`chroot` on the phone. Record what breaks: the loader path the programs name, the
-cache, locales.
+For now, place a parenthesized source link immediately after each factual
+claim, e.g. `Claim ([source, section](URL)).` Keep the existing evidence
+labels in the earlier guide until the book's citation format is settled.
 
-- **settles:** the `[u]` in [own-libc](methods/own-libc.md) - the branch is valid but unbuilt here;
-- **needs:** hours on a host, no phone root;
-- **output:** a build transcript reduced to the failure signatures, plus one run.
+- [ ] Separate execution context from compatibility method. Cover app UIDs,
+  shell UID 2000, UID 0, SELinux, seccomp and effective capabilities.
+- [ ] Revisit levels 0–5 and their existing citations. Compare isolation
+  and runtime overhead independently using tracer and chroot.
+- [ ] Cover native APK + NDK under rebuild. Distinguish packaged native
+  libraries from executing files in writable app data. Check target SDK
+  claims against the specific launch path.
+- [ ] Compare fixed functions, running new scripts and installing packages
+  after deployment. Describe computational capability separately.
+- [ ] Compare app lifetime, detached processes and supervisors. Check
+  disconnect, adbd restart, framework restart and reboot separately.
+- [ ] Explain what chroot changes. Account separately for mounts, PID
+  visibility, networking, IPC and access to Android services and hardware.
+- [ ] Split the comparison table into build, deployment, execution and
+  maintenance costs. Distinguish startup measurements from running costs.
 
-### 2. User namespaces, on more devices
+## 3. Bring in implementation evidence
 
-`unshare -Ur true` is refused on the three phones here, including as root. Probe
-more kernels and ROMs before writing level 4 without root off entirely.
+- [ ] Review related projects in `E:\Code` and select cases for each chapter.
+- [ ] Add DCAU to [derivatives](_draft/derivatives.md). Trace chroot,
+  mount policy and host access to a pinned revision.
+- [ ] Review DCAU package tests, kernel differences, mount failures and
+  timings. Separate earlier graft trials from native DCAU. Record the
+  actual checks passed, device, Android version, kernel, build and date.
+  Provide reproducible evidence for any result drawn from local logs.
+- [ ] Reconcile the old backlog and [recipe backlog](_draft/recipes/backlog.md)
+  with chapter gaps. Keep untested questions visible.
 
-- **settles:** whether the rootless half of level 4 exists anywhere;
-- **output:** one row per device in [evidence](reference/evidence.md).
+## 4. Check each pass and prepare for publication
 
-### 3. A virtual machine (level 5)
-
-AVF on a supported device, with a tree inside it: what it can reach, what it
-cannot, and what the tree costs in there.
-
-- **settles:** the last row of the isolation scale;
-- **needs:** a device with AVF and a lot of patience.
-
-### 4. Re-run the multi-distro case
-
-A second glibc supply (an Ubuntu or Arch tree) under the same core, so the claim
-that the loader comes from the program is reproducible from this repository.
-
-- **settles:** "any glibc userland" as an in-repo measurement, not a memory.
-
-## Deliberately not on this list
-
-- **musl.** Out of scope, with its reason in [the problem](reference/problem.md); it
-  reopens only with a measurement attached.
-- **Isolation** as a goal. The tree exists to use Android; isolation is the cost,
-  not the product.
-
-## How to close an item
-
-Run it, write the output where the claim lives, add the row to
-[evidence](reference/evidence.md), move the item to **Done, measured**, and
-delete the section. An item without an output is not done.
+- [ ] Give each rule one home. Mark claims [m] measured, [s] sourced or
+  [u] unverified. Limit device claims to the configurations tested.
+- [ ] Restore licences, project instructions, Git settings, tools and
+  [CI](_draft/.github/workflows/checks.yml) at their intended paths.
+- [ ] Verify old URLs and fragments, run the link checker and regression
+  fixtures, then run shell and C syntax checks on examples.
+- [ ] Review the migration map and Git diff together. Account for every
+  old file and keep local experiments out of the publication set.

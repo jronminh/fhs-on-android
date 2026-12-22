@@ -1,136 +1,97 @@
-![fhs-on-android: Linux-shaped trees on Android](assets/banner.png)
+# FHS on Android
 
-# Running a Linux program in an FHS tree on Android
+*Building, adapting and running a Linux userspace on Android*
 
-[![license: CC BY 4.0 for the text, MIT for the examples](https://img.shields.io/badge/license-CC_BY_4.0_text_%2B_MIT_examples-6e7681?style=flat-square)](LICENSE)
-[![status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-d97706?style=flat-square)](TODO.md)
-[![checks: links, anchors, sh -n](https://github.com/jronminh/fhs-on-android/actions/workflows/checks.yml/badge.svg)](https://github.com/jronminh/fhs-on-android/actions/workflows/checks.yml)
+## Preface
 
-Two sentences are the whole repository.
+The [Filesystem Hierarchy Standard (FHS)](_draft/tree/README.md) describes
+the purpose and contents of the principal directories on a Unix-like
+system. These conventions help software authors and system administrators
+agree on where to install programs, where to keep configuration files and
+where to store data that changes as the system runs. [s]
 
-1. **Build an FHS tree on Android** — a directory with `bin lib etc var` that a
-   program can call its root ([tree/](tree/README.md)).
-2. **Make a Linux program that knows nothing about Android run inside it** — and
-   say what each way of doing that costs ([methods/](methods/README.md)).
+Android uses the Linux kernel, but its C library, system utilities and
+directory layout differ from those of a typical GNU/Linux distribution.
+A program built for such a distribution may look for a library or a
+configuration file at a path that does not exist on Android. [s]
 
-Every method is an answer to the second sentence, and every answer has a cost.
-The axis this guide uses for cost is **isolation**: how many things stand between
-the program and the phone. Isolation is counted as a cost, because a tree on
-Android exists to use the device's kernel, hardware and services, and each layer
-between them reduces what the program can reach.
+The aim of this book is to explain how to build and use an FHS directory
+tree on Android. It is intended for readers who are familiar with the
+Linux command line and wish to understand what it takes to run software
+from a GNU/Linux system on an Android device.
 
-## The pages
+We begin by examining the facilities available to a program on Android.
+We then describe two ways to populate the tree. The first uses tools
+and libraries supplied by Android. The second uses a GNU/Linux userspace
+built around the GNU C Library (glibc).
 
-| what you want | open |
-| --- | --- |
-| build the tree: the supply, the layout, where it lives, a rooted phone | [tree/](tree/README.md) |
-| make a program run in it, and what each way costs | [methods/](methods/README.md) |
-| a sequence to type, with its expected output and an undo | [recipes/](recipes/README.md) |
-| the platform, the failure catalogue, the evidence | [reference/](reference/README.md) |
-| projects that apply the guide, and how they cite it | [derivatives.md](derivatives.md) |
-| what is measured, and what is next | [TODO.md](TODO.md) |
-| how to send a correction | [CONTRIBUTING.md](CONTRIBUTING.md) |
+Once the tree is in place, we examine how a program finds its loader,
+libraries and data files. We consider when it is practical to adapt an
+individual program to Android and when it is useful to provide a common
+environment for a collection of packages.
 
-## The isolation scale
+The remaining chapters cover access to Android services and hardware,
+the lifetime of processes and the costs of building and maintaining
+each environment. The book concludes with a study of these choices in
+several working systems.
 
-| level | what stands between the program and Android | typical method | what it costs |
-| --- | --- | --- | --- |
-| **0** | nothing | [scripts](methods/scripts.md), [static binaries](methods/static-binary.md), a [rebuilt program](methods/rebuild.md) | nothing |
-| **1** | build, install or launch setup | [patched package](methods/patch-package.md), [own libc](methods/own-libc.md), [explicit loader](methods/loader.md#the-three-techniques) | a changed build, file or launcher |
-| **2** | a preloaded DSO, in the process | [loader shim](methods/loader.md) | blind spots: static binaries, raw syscalls |
-| **3** | a tracer at the syscall boundary | [tracer](methods/tracer.md), proot | a stop per call |
-| **4** | namespaces, `chroot` | [chroot](methods/chroot.md), userns | privilege; Android's services and nodes go out of reach. `chroot` works on a rooted phone, `unshare -Ur` is refused even there [m] |
-| **5** | a virtual machine | AVF | the phone becomes a host, not a platform |
+## Contents
 
-A prebuilt dynamic *glibc* binary with a Debian interpreter path needs a loader
-arranged before it starts. Selecting that loader explicitly is level 1. A rooted
-phone makes identity real and level 4 available ([tree/root.md](tree/root.md)).
+Part I links to the chapter outlines. Links in later parts open material
+from the earlier guide. The [draft log](TODO.md)
+tracks the rewrite.
 
-## The methods, side by side
+### [Part I — What a program expects](what-a-program-expects/README.md)
 
-| method | isolation | cost per program | coverage | speed | maintenance |
-| --- | --- | --- | --- | --- | --- |
-| [scripts](methods/scripts.md) | 0 | none | only what the host has | native | low |
-| [static binary](methods/static-binary.md) | 0 | none | static builds only | native | low |
-| [rebuild](methods/rebuild.md) | 0–1 | the source | only code you can build | native | medium |
-| [patch package](methods/patch-package.md) | 1 | low, breaks when the tree moves | any editable ELF or script | native | medium |
-| [own libc](methods/own-libc.md) | 1 | hours, once | everything a libc answers | native | high |
-| [patched libc](methods/patched-libc.md) | 1 | ten files per release | everything a libc answers, if the patch covers it | native | medium |
-| [loader shim](methods/loader.md) | 1–2 | none | dynamic glibc | near native | medium |
-| [tracer](methods/tracer.md) | 3 | none | everything | slow on metadata | high |
-| [exec](methods/exec.md) | 2 | none | what the kernel refuses to exec | native | medium |
-| [identity](methods/identity.md) | 2–3 | none | the checks the carrier reaches | native | medium |
-| [chroot](methods/chroot.md) | 4–5 | low | everything | native | high |
+1. [The filesystem hierarchy and the meaning of `/`](what-a-program-expects/01-filesystem-hierarchy/README.md)
+2. [Android's kernel and userspace](what-a-program-expects/02-android-kernel-and-userspace/README.md)
+3. [Execution contexts for apps, the ADB shell and root](what-a-program-expects/03-execution-contexts/README.md)
+4. [What the kernel and Android policy allow](what-a-program-expects/04-kernel-and-android-policy/README.md)
 
-Moving down the table gains compatibility and loses reach. A tree usually
-combines two or three rows, and the same program carries a different cost in each
-domain.
+### Part II — Building the tree
 
-## Recipes
+5. [A tree made from Android's own tools](_draft/tree/bionic.md)
+6. [Bringing a glibc userspace to the phone](_draft/tree/glibc.md)
+7. [Installing a Debian base system](_draft/recipes/debian-chroot-full.md)
+8. [Storage locations and persistence across updates](_draft/tree/durability.md)
 
-The [recipe index](recipes/README.md) lists the goals, their basis, and the
-isolation level of each. Every recipe gives an expected result and an undo.
-The [tools page](recipes/tools.md) lists what the recipes assume.
+### Part III — Starting a program
 
-## Evidence in the repository
+9. [Rebuilding for Android](_draft/methods/rebuild.md) and shipping native code in an APK
+10. [The loader, libraries and the first instruction](_draft/methods/loader.md)
+11. [Changing paths in a package](_draft/methods/patch-package.md)
+12. [Intercepting library calls](_draft/recipes/preload-shim.md) and [tracing system calls](_draft/methods/tracer.md)
+13. [Changing the root with chroot](_draft/methods/chroot.md), mount namespaces and virtual machines
 
-Each method page is paired with a file in `examples/`, and each claim is
-labelled: measured, read in a specification, or unverified. Some pairs:
+### Part IV — Integration with Android
 
-| claim | example in this repository |
-| --- | --- |
-| a command is a file, and `check` answers a question | [examples/cmd.sh](examples/cmd.sh) |
-| `PT_INTERP` is one field, and rewriting it is a loop | [examples/elf-interp.sh](examples/elf-interp.sh) |
-| a path shim is small, and its blind spots are structural | [examples/shim-open.c](examples/shim-open.c) |
-| identity can be answered at the symbol layer, and the kernel still disagrees | [examples/identity.c](examples/identity.c) |
-| the isolation the platform allows is two commands away | [examples/isolate-check.sh](examples/isolate-check.sh) |
-| a loader that the tree names is one `readelf` away | [examples/which-loader.sh](examples/which-loader.sh) |
+14. [Users, groups and file ownership](_draft/methods/identity.md)
+15. [Mounts and shared storage](_draft/tree/root.md)
+16. [Devices, hardware and Android services](_draft/reference/devices.md)
+17. Networking and [communication between processes](_draft/recipes/memfd-shared-segment.md)
+18. [Detached processes](_draft/methods/shell-uid-daemon.md), [supervisors](_draft/recipes/supervisor.md) and Android restarts
 
-[reference/examples.md](reference/examples.md) is the index: every example, what it
-demonstrates, and how to check it.
+### Part V — Choosing a design
 
-## What no method can skip
+19. Extensibility and software installation after deployment
+20. [The isolation scale](_draft/README.md#the-isolation-scale) and what each boundary separates
+21. [Measuring startup and running costs](_draft/reference/measure.md)
+22. [Comparing methods](_draft/methods/README.md) across build, deployment, execution and maintenance
 
-A program asks the same few things of any environment, and a method is only a
-choice of who answers: the loader ([tree](tree/README.md)), every absolute path,
-the identity ([methods/identity.md](methods/identity.md)), the right to be
-`exec`ed ([methods/exec.md](methods/exec.md)), and the kernel's refusals
-([reference/problem.md](reference/problem.md), and the counted sets in
-[reference/syscalls.md](reference/syscalls.md) and
-[reference/mechanisms.md](reference/mechanisms.md)). Leaving one unanswered is a known
-gap that the page names.
+### Part VI — Systems in practice
 
-## Scope
+23. A native Android app built with the NDK
+24. Bionic Linux and Brew Me
+25. [deb-native](_draft/derivatives.md) and a Debian tree without root
+26. DCAU and a Debian chroot that shares Android resources
 
-Two supplies of programs, one tree: a **glibc userland** you import
-([tree/glibc.md](tree/glibc.md)) and the **host's own material**
-([tree/bionic.md](tree/bionic.md)). musl is out of scope with its reason in
-[reference/problem.md](reference/problem.md). Debian is the measured supply; the
-contracts are the same for any glibc userland.
+## Appendices
 
-The methods are assembled from several implementations; public ones are listed
-as [prior art](reference/prior-art.md), not as dependencies.
+- [Recipes](_draft/recipes/README.md) and [annotated examples](_draft/reference/examples.md)
+- [Failure catalogue](_draft/reference/limits.md)
+- [Device records](_draft/reference/evidence.md) and [measurement methods](_draft/reference/measure.md)
+- [Prior work](_draft/reference/prior-art.md) and [projects built on this guide](_draft/derivatives.md)
 
-## Labels
-
-Every non-obvious statement is labelled:
-
-- **[m]** — measured on one of the devices in [evidence](reference/evidence.md), on a named date;
-- **[s]** — read in a specification or in source (AOSP, glibc, the kernel);
-- **[u]** — unverified assumption, or a report this guide has not reproduced.
-
-## Status
-
-2026-11, pre-alpha, one maintainer. Two checks run on every push: every internal
-link and anchor resolves, and every file in `examples/` parses
-([checks.yml](.github/workflows/checks.yml)). No claim in this repository is
-measured by CI. What is measured and what is next is kept in [TODO.md](TODO.md).
-Corrections with a device and a date are the most useful contribution
-([CONTRIBUTING.md](CONTRIBUTING.md)).
-
-## License
-
-The prose is **CC BY 4.0** ([LICENSE](LICENSE)); the files in `examples/` are
-**MIT** ([LICENSE-MIT](LICENSE-MIT)). Project names in
-[prior art](reference/prior-art.md) belong to their projects, are used
-descriptively, and imply no endorsement in either direction.
+Throughout the book, **[m]** marks a measurement on a particular device,
+**[s]** a claim traced to source code or a specification, and **[u]** a
+question that still needs verification.
