@@ -20,12 +20,14 @@ Android already supply, and when should we build a tree or adapt the program?
   continuously across parts.
 - [x] Draft the [Part I introduction and outline](what-a-program-expects/README.md).
 - [x] Create four chapter indexes and twenty section stubs for Part I.
-- [ ] Draft and review section 1.1 before expanding Chapter 1.
+- [x] Draft [Chapter 1](what-a-program-expects/01-filesystem-hierarchy/README.md),
+  sections 1.1 through 1.5. On Debian WSL the exercise in 1.2 printed
+  `/etc` twice. Replacing `cd /etc` with `cd etc` failed at the last
+  directory change (exit 1).
+- [x] Review Chapter 1 together before continuing to Chapter 2.
 - [ ] Review the proposed case studies.
 - [ ] Map each old page to a chapter, reference entry or forwarding page.
   Inventory published paths and cited anchors before moving material back.
-- [ ] Choose one sample chapter and review it together before expanding.
-  Check that it reads in sequence and answers a standalone lookup.
 
 ## 2. Rebuild the guide chapter by chapter
 
