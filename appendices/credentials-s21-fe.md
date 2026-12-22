@@ -1,7 +1,7 @@
 # Process credentials and file access on the Galaxy S21 FE
 
 These observations accompany [Chapter 3](../what-a-program-expects/03-execution-contexts/README.md).
-On 22 December 2026 we used the same SM-G990E running Android 15 and
+We used the same SM-G990E running Android 15 and
 the same ADB working directory as in the
 [first-block experiment](first-block-s21-fe.md). SELinux was enforcing.
 All mode changes below were confined to a fresh copy of the sample.

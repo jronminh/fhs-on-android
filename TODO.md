@@ -37,6 +37,10 @@ Android already supply, and when should we build a tree or adapt the program?
   and record the [S21 FE permission checks](appendices/credentials-s21-fe.md).
   The application sample covers process metadata only.
 - [x] Review Chapter 3 together before continuing to Chapter 4.
+- [x] Draft [Chapter 4](what-a-program-expects/04-kernel-and-android-policy/README.md).
+  [Compare openat and openat2](appendices/compare-open.md) on the S21 FE
+  and Debian WSL. Restore and verify the test directory and file modes.
+- [x] Review Chapter 4 and the closing section of Part I together.
 - [ ] Review the proposed case studies.
 - [ ] Map each old page to a chapter, reference entry or forwarding page.
   Inventory published paths and cited anchors before moving material back.
@@ -46,6 +50,7 @@ Android already supply, and when should we build a tree or adapt the program?
 For now, place a parenthesized source link immediately after each factual
 claim, e.g. `Claim ([source, section](URL)).` Keep the existing evidence
 labels in the earlier guide until the book's citation format is settled.
+Omit experiment dates from the book's appendices.
 
 - [ ] Separate execution context from compatibility method. Cover app UIDs,
   shell UID 2000, UID 0, SELinux, seccomp and effective capabilities.

@@ -2,8 +2,8 @@
 
 This record accompanies [Chapter 2](../what-a-program-expects/02-android-kernel-and-userspace/README.md).
 The question was whether two AArch64 builds of the same program could
-read the same file from an Android shell. All device results below are
-measurements from one session on 22 December 2026.
+read the same file from an Android shell. All device measurements
+come from a single session.
 
 ## Environment
 

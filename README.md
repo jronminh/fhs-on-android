@@ -87,6 +87,10 @@ tracks the rewrite.
 
 ## Appendices
 
+- Part I experiments on the Galaxy S21 FE — [two builds](appendices/first-block-s21-fe.md),
+  [process credentials](appendices/credentials-s21-fe.md) and
+  [file open requests](appendices/compare-open.md)
+
 - [Recipes](_draft/recipes/README.md) and [annotated examples](_draft/reference/examples.md)
 - [Failure catalogue](_draft/reference/limits.md)
 - [Device records](_draft/reference/evidence.md) and [measurement methods](_draft/reference/measure.md)
