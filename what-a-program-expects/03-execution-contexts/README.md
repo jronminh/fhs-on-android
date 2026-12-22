@@ -1,5 +1,22 @@
 # 3. Execution contexts for apps, the ADB shell and root
 
+In Chapter 2 we asked whether a program could find its configuration.
+Now suppose a shell installs the file and an application tries to read
+it. Which properties of the file and of the calling process determine
+the outcome?
+
+We begin with an ordinary file permission check, then examine the
+identities under which Android applications and shell commands run.
+The final section shows how to record the credentials and security
+settings of a process.
+
+The [Galaxy S21 FE experiments](../../appendices/credentials-s21-fe.md)
+reuse the configuration and Android executable from Chapter 2. The
+owner permission exercise runs in an ordinary ADB shell. We used a
+root shell for the privileged comparison and the app process snapshot.
+
+## Contents
+
 - [3.1 Process credentials, user IDs and group membership](3.1-process-credentials.md)
 - [3.2 Application identities and the Android sandbox](3.2-application-sandbox.md)
 - [3.3 The ADB shell and UID 2000](3.3-adb-shell.md)

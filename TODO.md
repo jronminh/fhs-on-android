@@ -33,6 +33,10 @@ Android already supply, and when should we build a tree or adapt the program?
 - [x] Compare the two AArch64 builds on [Galaxy S21 FE, Android 15](appendices/first-block-s21-fe.md).
   Reproduce the loader, library and configuration failures separately.
 - [x] Review Chapter 2 together before continuing to Chapter 3.
+- [x] Draft [Chapter 3](what-a-program-expects/03-execution-contexts/README.md)
+  and record the [S21 FE permission checks](appendices/credentials-s21-fe.md).
+  The application sample covers process metadata only.
+- [x] Review Chapter 3 together before continuing to Chapter 4.
 - [ ] Review the proposed case studies.
 - [ ] Map each old page to a chapter, reference entry or forwarding page.
   Inventory published paths and cited anchors before moving material back.
