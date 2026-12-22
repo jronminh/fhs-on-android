@@ -97,6 +97,21 @@ Android already supply, and when should we build a tree or adapt the program?
   ways and compare them with `diff -r --no-dereference`.
 - [x] State why the book uses Debian, in the introduction to Chapter 7. The
   main reasons are its stability and its close adherence to the FHS.
+- [x] Outline [Part III](starting-a-program/README.md). Chapters 10 to 15 have
+  35 section stubs, each naming the question it will answer.
+- [x] Organize Chapter 10 by two choices, the C library and the execution
+  context. Absolute names are a separate matter in every combination. The
+  chapter assumes existing source. Code of one's own gets a passage in 10.1
+  and 10.4 only, and Chapter 25 covers a whole native app.
+- [x] Place programs without a C library in an advanced passage of 11.5 and
+  mention them in 13.3. Measure an empty one in the test app, and check a
+  source before naming Go as an example.
+- [x] Review the Part III outline before drafting Chapter 10.
+- [x] Draft [Chapter 10](starting-a-program/10-rebuilding-for-android/README.md).
+  [LG G8 runs](appendices/rebuild.md) covered both C libraries in the ADB
+  shell, and an app that could start a program from its package but not from
+  its private directory. An update kept the configuration and the state.
+- [ ] Review Chapter 10 before drafting Chapter 11.
 - [ ] In Part III let a reader choose one method. Give Chapters 10 to 14
   common example programs, such as `city-report` and `first-block`.
 - [x] Review Chapters 6 to 8 and Sections 9.3, 9.5 and 9.6.
