@@ -105,7 +105,8 @@ Links in later parts open material from the earlier guide. The
   [startup with two C libraries](appendices/libc-startup.md)
 - Part II experiments — [a reporting tree in the Android shell](appendices/android-report.md),
   [a Debian shell on Android](appendices/debian-dash.md),
-  [a three-command pipeline](appendices/debian-pipeline.md) and
+  [a three-command pipeline](appendices/debian-pipeline.md),
+  [two places for a tree](appendices/storage-places.md) and
   [replacing a tree](appendices/rebuild-tree.md)
 
 - [Recipes](_draft/recipes/README.md) and [annotated examples](_draft/reference/examples.md)

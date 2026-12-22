@@ -1,18 +1,22 @@
 # Three Debian commands in an Android shell
 
 This record accompanies [Chapter 8](../building-the-tree/08-small-working-userspace/README.md).
-We compared two ways of launching the same executables on a Galaxy
-S21 FE, then repeated the device commands from the chapter in a fresh
-directory.
+We ran the device commands from the chapter in a fresh directory and
+compared two ways of launching the same executables.
 
 ## Environment
 
 | Item | Observation |
 | --- | --- |
-| Device | Samsung SM-G990E, Android 15, kernel `5.4.242-30976065-abG990EXXUDGYD4` |
+| Device | LG G8, LM-G820N, LineageOS 21 (Android 14, API 34), `userdebug` build, kernel `4.14.355-openela-perf+` |
 | Caller | ADB shell, UID 2000, `u:r:shell:s0`, SELinux enforcing |
 | Shell status | `CapEff: 0000000000000000`, `Seccomp: 0` |
 | Original command search | `command -v grep` and `command -v sort` returned `/system/bin/grep` and `/system/bin/sort` |
+
+The observations come from the device in the table. We had earlier run the
+same exercises on a Samsung Galaxy S21 FE, SM-G990E, with Android 15 and
+kernel `5.4.242-30976065-abG990EXXUDGYD4`. The command
+search and the pipeline gave the same results there.
 
 ## Package inventory
 
@@ -34,8 +38,8 @@ Only `grep` listed `libpcre2-8.so.0`. Its relative link targeted
 `libpcre2-8.so.0.14.0`. The loader's `--list` output resolved these
 libraries inside the test tree.
 
-The SHA-256 digests of the three executables on the first device
-installation matched the files staged on the host. To repeat the
+The SHA-256 digests of the three executables on the device
+matched the files staged on the host. To repeat the
 comparison, run `sha256sum usr/bin/dash usr/bin/grep usr/bin/sort`
 from the host's `small` directory and from the device's `$S` directory.
 
@@ -56,7 +60,7 @@ The table abbreviates each installation path as `$S`.
 
 ## Pipeline results
 
-Both runs of [Section 8.5](../building-the-tree/08-small-working-userspace/8.5-pipeline.md)
+The run of [Section 8.5](../building-the-tree/08-small-working-userspace/8.5-pipeline.md)
 produced exactly these three lines.
 
 ```text

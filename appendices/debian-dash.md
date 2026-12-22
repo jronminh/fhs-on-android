@@ -1,9 +1,9 @@
-# Running Debian dash on the Galaxy S21 FE
+# Running Debian dash on Android
 
 This record accompanies [Chapter 7](../building-the-tree/07-glibc-userspace/README.md).
-The three installations used the same reporting script from
-[Chapter 6](android-report.md). We left the original cursor at 4 and
-gave each new tree only the first two input files.
+The installation used the reporting script from
+[Chapter 6](android-report.md). The new tree received only the first two
+input files.
 
 ## Build and device
 
@@ -11,10 +11,15 @@ gave each new tree only the first two input files.
 | --- | --- |
 | Host | Debian 13.5, x86-64, WSL |
 | Packages | Debian trixie arm64, `dash` 0.5.12-12 and `libc6` 2.41-12+deb13u5 |
-| Device | Galaxy S21 FE, SM-G990E, Android 15, kernel 5.4.242-30976065-abG990EXXUDGYD4 |
+| Device | LG G8, LM-G820N, LineageOS 21 (Android 14, API 34), `userdebug` build, kernel `4.14.355-openela-perf+` |
 | ABI property and machine | `arm64-v8a`, `aarch64` |
 | Caller | ADB shell, UID 2000, `u:r:shell:s0`, SELinux enforcing |
 | Process status | `CapEff: 0000000000000000`, `Seccomp: 0` |
+
+The observations come from the device in the table. We had earlier run the
+same exercises on a Samsung Galaxy S21 FE, SM-G990E, with Android 15 and
+kernel `5.4.242-30976065-abG990EXXUDGYD4`. Three
+installations there gave the same results as this one.
 
 ## Obtaining the packages
 
@@ -57,11 +62,10 @@ are transferred to the phone.
 | Packaged link under `usr/lib` | `ld-linux-aarch64.so.1 -> aarch64-linux-gnu/ld-linux-aarch64.so.1` |
 
 We added `lib -> usr/lib` at the top of the tree. The archive was
-2,129,920 bytes. In the first transfer attempt, streaming directly
-into the device's `tar` ended early. We used `adb push` to transfer
+2,129,920 bytes. On the S21 FE an attempt to stream it directly into the
+device's `tar` ended early. We used `adb push` to transfer
 the complete archive and extracted it from a regular file. SHA-256
-checks of the three extracted files matched the host copies. We
-repeated the file-based transfer into two fresh directories.
+checks of the three extracted files matched the host copies.
 
 ## Launch and library selection
 
@@ -78,9 +82,7 @@ The paths below abbreviate the new installation directory as `$G`.
 
 ## Report sequence
 
-We compared the copied script with the original using `cmp` and
-checked that there was no cursor before the first invocation. All three
-installations gave the same results.
+There was no cursor before the first invocation.
 
 | Interpreter | Reading or message | Cursor |
 | --- | --- | --- |

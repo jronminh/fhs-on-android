@@ -8,7 +8,7 @@ which readings it has processed.
 This chapter is a single exercise. Begin on a computer with ADB and
 keep the Android shell session open from Section 6.2 onwards. We use
 the device's shell and utilities throughout. The
-[Galaxy S21 FE record](../../appendices/android-report.md) includes
+[device record](../../appendices/android-report.md) includes
 the observed output and a test with a missing template.
 
 ## Contents

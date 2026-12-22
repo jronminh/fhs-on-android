@@ -8,16 +8,21 @@ report selection and the contents of the cursor.
 
 | Item | Observation |
 | --- | --- |
-| Device | Samsung Galaxy S21 FE, SM-G990E, Android 15 |
-| Kernel | `5.4.242-30976065-abG990EXXUDGYD4` |
+| Device | LG G8, LM-G820N, LineageOS 21 (Android 14, API 34), `userdebug` build |
+| Kernel | `4.14.355-openela-perf+` |
 | Caller | ADB shell, UID 2000, `u:r:shell:s0`, SELinux enforcing |
 | Process status | `CapEff: 0000000000000000`, `Seccomp: 0` |
 | Commands | `sh`, `mktemp`, `mkdir`, `cat` and `mv` all resolved under `/system/bin` |
-| Toybox | `0.8.11-android` |
+| Toybox | `0.8.10-android` |
 
-We passed the device-side shell blocks from Sections 6.2 through 6.5
-in order to one `adb shell -T sh -s` session with `set -e`. The setup
-created a fresh directory under `/data/local/tmp`. The syntax check
+The observations come from the device in the table. We had earlier run the
+same exercises on a Samsung Galaxy S21 FE, SM-G990E, with Android 15 and
+kernel `5.4.242-30976065-abG990EXXUDGYD4`. The report sequence and the
+test with a missing template gave the same results there.
+
+We passed the device-side shell blocks from Sections 6.2 through 6.5 to
+`adb shell -T sh -s`, one session for each section, and carried the name of
+the directory from one to the next. The setup created a fresh directory under `/data/local/tmp`. The syntax check
 of the installed script succeeded.
 
 ## Report sequence
@@ -62,4 +67,5 @@ the original setting, the reader printed `Can Tho 31 C` under the
 report heading and advanced the cursor to 4.
 
 This checks a failure before output begins. We did not interrupt a
-cursor replacement, start concurrent readers or reboot the device.
+cursor replacement or start concurrent readers. A restart of the phone is
+covered in [another record](rebuild-tree.md#restarting-the-phone).

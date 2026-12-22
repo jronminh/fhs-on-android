@@ -44,11 +44,13 @@ You will need the following.
 
 - An Android phone with a 64-bit Arm processor and USB debugging enabled.
 - A computer with ADB, authorized to connect to the phone.
-- For Chapters 7 and 8, a Debian system on which to unpack packages. It can
-  be the same computer, and Debian under WSL will do.
+- For Chapters 7 to 9, a Debian system on which to unpack packages. It can
+  be the same computer, and Debian under WSL will do. If you built the trees
+  in Chapters 6 to 8 yourself, Chapter 9 does not use it again.
 
-Our own device was a Galaxy S21 FE running Android 15. We have not tested
-others.
+We ran the exercises on a phone with Android 14 and a Linux 4.14 kernel.
+Most of them gave the same results on a second phone with Android 15. The
+records in the [appendices](../README.md#appendices) describe both.
 
 If you have not read Part I, four sections will help most.
 
@@ -94,7 +96,10 @@ G=$B/glibc
 S=$B/small
 ```
 
-Continue with [Section 9.3](09-storage-and-persistence/9.3-persistent-state.md).
+Make a note of the path in `B`. These names last only as long as the shell.
+In a new one, assign `B` that path and repeat the last three lines.
+
+Continue with [Section 9.1](09-storage-and-persistence/9.1-storage-locations.md).
 
 ## Contents
 
@@ -124,10 +129,10 @@ Continue with [Section 9.3](09-storage-and-persistence/9.3-persistent-state.md).
 
 ### [9. Storage locations and persistence across updates](09-storage-and-persistence/README.md)
 
-- [9.1 Storage available to apps, the ADB shell and root](09-storage-and-persistence/9.1-storage-locations.md)
-- [9.2 Ownership, access and execution at the chosen location](09-storage-and-persistence/9.2-ownership.md)
+- [9.1 Places where the ADB shell can keep a tree](09-storage-and-persistence/9.1-storage-locations.md)
+- [9.2 Running programs and keeping file metadata](09-storage-and-persistence/9.2-execution.md)
 - [9.3 Separating installed files from configuration and state](09-storage-and-persistence/9.3-persistent-state.md)
-- [9.4 What survives a reboot, an app update or a system update](09-storage-and-persistence/9.4-updates.md)
+- [9.4 What survives a reboot or a system update](09-storage-and-persistence/9.4-updates.md)
 - [9.5 Rebuilding the tree and resuming a report](09-storage-and-persistence/9.5-recovery.md)
 - [9.6 A program that calls another by its absolute name](09-storage-and-persistence/9.6-absolute-names.md)
 

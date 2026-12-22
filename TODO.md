@@ -100,8 +100,25 @@ Android already supply, and when should we build a tree or adapt the program?
 - [ ] In Part III let a reader choose one method. Give Chapters 10 to 14
   common example programs, such as `city-report` and `first-block`.
 - [x] Review Chapters 6 to 8 and Sections 9.3, 9.5 and 9.6.
-- [ ] Draft Sections 9.1, 9.2 and 9.4. They need the test app, a root shell
-  and one reboot. A system update will be described from sources only.
+- [x] Keep Part II in the ADB shell. Leave the app's storage, its updates and
+  the part SELinux domains play in them to Chapter 10.
+- [x] Draft Sections 9.1 and 9.2. [S21 FE runs](appendices/storage-places.md)
+  compared `/data/local/tmp` with `/sdcard`, where programs do not start,
+  links fail and names differing only in case share one file.
+- [ ] Review Sections 9.1 and 9.2 and the new paragraph in 6.2.
+- [x] Draft Section 9.4. One restart of an [LG G8](appendices/rebuild-tree.md)
+  left the tree identical. A system update is described from sources only.
+- [x] Make the LG G8 with LineageOS 21 the main device, because it is closer
+  to AOSP. Keep the S21 FE for comparison. Chapters name only the Android
+  version ("a phone running Android 14"). Models belong in the appendices.
+- [x] Rerun Chapters 6 to 9 on the LG G8.
+- [ ] Rerun the Part I experiments (Chapters 2 to 5) on the LG G8. They need the
+  test app and root, so ask first.
+- [ ] Rename the device in Part I together with that rerun. Chapters 2 to 5
+  still say "Galaxy S21 FE". Write "a phone running Android 14" there, and
+  move models, builds and kernels to the appendices. Also change the Part I
+  line in the README appendix list and the appendix titles that name the
+  S21 FE. Change a page only when its result has been repeated on Android 14.
 - [ ] Review the proposed case studies.
 - [ ] Map each old page to a chapter, reference entry or forwarding page.
   Inventory published paths and cited anchors before moving material back.
