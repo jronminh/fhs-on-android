@@ -122,15 +122,92 @@ Android already supply, and when should we build a tree or adapt the program?
   whose result we have seen. Follow this from Chapter 11 onwards.
 - [ ] Review Chapter 10.
 - [ ] Replace the city temperature example with one closer to general
-  programming. The owner leans towards a very simple one, a "hello world" that
-  uses the hierarchy. The details are not settled.
-  - Proposed, not yet approved: `hello` with `/etc/hello.conf`,
-    `/usr/share/hello/greeting`, a run count in `/var/lib/hello/count` and a
-    call to `/usr/bin/grep`. Try it in one section of Part I and in Chapter 6
-    before changing the rest.
-  - It should keep a configuration file, installed data, state between runs
-    and a call to another command by absolute name. The numeric sort and the
-    name with a space can go.
+  programming: create a file, read it and work with it.
+  - Decided: Part I keeps `example` and `example.conf` for the simplest ideas.
+    The practical chapters create a file, read it and work with it.
+  - Decided: the practical program is the same `example`. `example.conf` holds
+    `file=/var/lib/example/data.txt`, and the commands are `add`, `show` and
+    `find`, the last through `/usr/bin/grep`. It replaces the report, the
+    pipeline, `city-report`, `city-temp` and `city-root`. The short C
+    program of Chapter 2 stays.
+  - Decided: `foo`, `bar` and `foo bar` are sample contents only. The program
+    and its paths keep the name `example`, so that a reader can tell them apart.
+  - Decided: the short C program of Chapter 2 reads `data.txt`, which holds
+    `foo` and `bar`. Where a section compares `/etc` in the tree with Android's
+    `/etc`, it still reads `example.conf`.
+  - Decided: rename `first-block` to `read-file`, with its appendix (21 files
+    of the book). Section 2.2 says that it reads once, up to 64 bytes. Rerun
+    the outputs that depend on the contents or the number of bytes.
+  - Decided: `report.tpl` goes without a replacement. The program itself is the
+    part that an update replaces. `/usr/share` stays in the table of Section 1.5.
+  - `sort` leaves the tree.
+  - Decided, for the whole book: keep `read-file` and `example` until a section
+    needs something that they cannot show. A new example is then as simple as
+    these, and grows out of them where it can, by using the same `data.txt`,
+    the same tree or a few more lines in a program the reader knows.
+  - Decided: Parts IV to VI also teach through small examples and do not retell
+    the experiments of dn-runtime and deb-native. Those records show which
+    problem deserves an example. Each example uses one real program for one
+    problem, gives it a small task, and is measured again on the LG G8.
+  - Direction for Part VI: do not explain a whole project. Each chapter builds
+    the book's own smallest version of its central idea, based on the real
+    repository, and links to the project for the rest. This is separate design
+    work, to be done before Part VI is outlined.
+  - Decided: Part VI is the practical part, where the reader completes a real
+    task. Chapter 25 is a native Android app, 26 an FHS tree built for Bionic,
+    27 an FHS tree through ptrace and 28 an FHS tree through chroot. The
+    projects named in the contents are the real systems behind them.
+  - Decided: each chapter of Part VI is one large example that the reader can
+    carry out from beginning to end.
+  - Decided: the real examples behind Part VI are the owner's own repositories.
+    Brew Me and Bionic Linux stand behind Chapter 26,
+    [dn-runtime](https://github.com/jronminh/dn-runtime) behind Chapter 27 and
+    [DCAU](https://github.com/jronminh/debian-chroot-android-unified-userspace)
+    behind Chapter 28. The one behind Chapter 25 is not chosen.
+  - Also to use:
+    [open-android-router](https://github.com/jronminh/open-android-router), a
+    tree of scripts and a web page on top of Android's own commands, without
+    root, and the owner's work on several phones as one cluster. Proposed: the
+    first opens Part VI as a chapter of its own, and the second closes it as
+    further reading until it runs from beginning to end.
+  - Decided, the point of view of the whole book: change as little as possible,
+    and know who carries what you left unchanged. The owner's preference for
+    chroot comes after the costs have been shown, as a personal choice. The
+    most practical way is also the most dangerous one, and the book says so.
+  - Decided: the book does not build a system from nothing. Android is a host
+    with its own userland, and running a Linux program there is treated like
+    running one on macOS or a BSD. The difference is that the kernel is Linux.
+    Homebrew on macOS builds the program for the host and keeps it in a prefix,
+    as Chapters 10 and 26 do. FreeBSD runs the Linux program unchanged and looks
+    in `/compat/linux` first
+    ([linux(4)](https://man.freebsd.org/cgi/man.cgi?query=linux&sektion=4)), as
+    Chapters 13 and 27 do.
+  - The owner's advice for Part V: chroot if you want nearly everything to run,
+    an immutable tree like the router's or the cluster's if you know what you
+    want.
+  - The owner's answers to a reader's questions, to use in Parts V and VI:
+    - The book is for learning. What a system is useful for depends on its user.
+    - Termux is one case of what the book covers, a Bionic tree in an APK.
+    - Without root the mistakes are annoying and harmless. With root they can
+      damage the phone. (Check against what the ADB shell may delete or disable.)
+    - The first design mixed patched ELF files and ptrace in a glibc tree inside
+      an APK. dn-runtime runs a complete Debian tree without rebuilding or
+      patching its files.
+    - The less we make ourselves, the fewer faults we have to find.
+    - Survival in the background and after a restart depends on the way chosen.
+    - Stopping a process to intercept its calls is what makes it slow. The other
+      ways show no important difference. (Measure on the LG G8.)
+    - Who can reach a web page depends on how its author treats security.
+    - In daily use: a Debian chroot joined in part to Android's root, for full
+      access to the hardware. It is also the most practical choice.
+    - What the owner would try next: immutable trees. The tree is built on a
+      computer and an update replaces all of it, while configuration and state
+      are kept. The router's `deploy.sh` works this way.
+  - Old recipes to draw on: `debian-chroot-full`, `ingredients-debian` and
+    `entry-script` for Chapter 28; `no-root-glibc`, `gcc-in-tree` and
+    `translate-debs` for Chapter 27; `supervisor` and `service-verbs` for
+    Chapter 20. No old recipe builds a whole tree of Bionic programs.
+  - Start with Chapter 6 and let the owner read it before changing the rest.
   - About 38 files use the present example, mostly Sections 8.1, 8.5, 9.5 and
     9.6 and Chapter 10. Part I hardly uses it.
   - Rerun the printed blocks of Chapters 6 to 11 afterwards. The test app
