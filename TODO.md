@@ -216,6 +216,10 @@ Android already supply, and when should we build a tree or adapt the program?
   in dn-runtime and deb-native. [LG G8 runs](appendices/glibc-loader.md).
 - [ ] Draft Sections 11.5 and 11.6. They need the test app, so ask before
   installing it.
+- [ ] Chapter 13 must give the idea before the code, or a reader without a good
+  notion of system calls is lost. Proposed: follow one `openat` of `read-file`
+  in words, change its result with `strace` and no C, and only then read the
+  tracer. A reader may take the finished tracer and go on to Chapter 27.
 - [ ] Draft Section 13.7 from the dn-runtime work on patching system calls in
   memory. Choose the smallest example and measure it again on the LG G8.
 - [ ] Eight links from `_draft` to files of the old deb-native repository return
@@ -282,7 +286,8 @@ Omit experiment dates from the book's appendices.
 
 - [ ] Give each rule one home. Mark claims [m] measured, [s] sourced or
   [u] unverified. Limit device claims to the configurations tested.
-- [ ] Restore licences, project instructions, Git settings, tools and
+- [x] Restore the licences, CC BY 4.0 for the text and MIT for the code.
+- [ ] Restore project instructions, Git settings, tools and
   [CI](_draft/.github/workflows/checks.yml) at their intended paths.
 - [ ] Verify old URLs and fragments, run the link checker and regression
   fixtures, then run shell and C syntax checks on examples.

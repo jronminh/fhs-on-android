@@ -123,3 +123,11 @@ Links in later parts open material from the earlier guide. The
 Throughout the book, **[m]** marks a measurement on a particular device,
 **[s]** a claim traced to source code or a specification, and **[u]** a
 question that still needs verification.
+
+## Licence
+
+The text of this book is available under
+[CC BY 4.0](LICENSE). You may share and adapt it if you give credit. The code,
+which includes the commands and programs printed in the text and the source files
+in [`appendices/`](appendices/) and [`building-the-tree/`](building-the-tree/),
+is available under the [MIT licence](LICENSE-MIT).
