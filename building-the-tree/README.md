@@ -17,7 +17,7 @@ available on the device. For this first tree we can choose how the
 program locates its files. We then consider a prebuilt executable
 that expects the GNU C Library. Its choice of interpreter and libraries
 gives us a starting point for deciding what to bring to the device
-([Section 2.3](../what-a-program-expects/02-android-kernel-and-userspace/2.3-android-libraries-and-tools.md)).
+([Section 2.4](../what-a-program-expects/02-android-kernel-and-userspace/2.4-android-libraries-and-tools.md)).
 
 We then let the shell start two other Debian programs and connect
 them with a pipe. This small tree gives us an opportunity to see how

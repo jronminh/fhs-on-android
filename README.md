@@ -16,9 +16,18 @@ A program built for such a distribution may look for a library or a
 configuration file at a path that does not exist on Android. [s]
 
 The aim of this book is to explain how to build and use an FHS directory
-tree on Android. It is intended for readers who are familiar with the
-Linux command line and wish to understand what it takes to run software
-from a GNU/Linux system on an Android device.
+tree on Android. It is written for the hobbyist who enjoys finding out how
+a Linux system works. If you could follow
+[Linux From Scratch](https://www.linuxfromscratch.org/lfs/), whether or
+not you have built it, you have the background you need. You should be
+comfortable in a shell and have installed software on a Linux system.
+
+There are a few short programs in C. The text explains what they do, and
+you need not be able to write them. We introduce system calls, the
+dynamic linker and Android's security mechanisms as we need them. For
+Part I a Linux computer with a compiler is enough. The experiments on an
+Android phone are recorded in the appendices, and repeating them is
+optional. From Part II onwards the exercises use a phone and ADB.
 
 We begin by examining the facilities available to a program on Android.
 We then describe two ways to populate the tree. The first uses tools

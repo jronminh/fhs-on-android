@@ -44,7 +44,7 @@ each library, a static glibc build of `empty.c`, the tracer
 | `sizes_gnu` | `/lib/ld-linux-aarch64.so.1` | `libc.so.6` | `printf@GLIBC_2.17`, `__libc_start_main@GLIBC_2.34` |
 | `empty_static` | none | none | none |
 
-The source in [Section 5.4](../what-a-program-expects/05-c-library/5.4-source-and-binary-compatibility.md#the-same-source)
+The source in [Section 5.5](../what-a-program-expects/05-c-library/5.5-source-and-binary-compatibility.md#the-same-source)
 compiled with the Debian compiler. The NDK compiler reported
 `fatal error: 'gnu/libc-version.h' file not found`.
 

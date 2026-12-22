@@ -32,7 +32,7 @@ uname -r
 ## Two builds
 
 On Debian under WSL, use the complete
-[first-block.c](../what-a-program-expects/02-android-kernel-and-userspace/2.2-system-call-interface.md#reading-one-block)
+[first-block.c](../what-a-program-expects/02-android-kernel-and-userspace/2.2-reading-a-file.md#reading-one-block)
 from Section 2.2. This run used NDK r27c, Debian cross GCC 14.2.0
 and the matching Debian arm64 loader and libc (glibc 2.41-11).
 Set `NDK` to the NDK installation directory.

@@ -27,9 +27,9 @@ Android already supply, and when should we build a tree or adapt the program?
 - [x] Review Chapter 1 together before continuing to Chapter 2.
 - [x] Draft [Chapter 2](what-a-program-expects/02-android-kernel-and-userspace/README.md).
   On Debian WSL (x86-64), compile the program in 2.2 and run the commands
-  in 2.3. The sample returned 39 bytes, a missing file failed at open
+  in 2.4. The sample returned 39 bytes, a missing file failed at open
   (exit 1), and /dev/null returned 0 bytes. All four ELF fields matched.
-  The Android layout in 2.4 comes from AOSP build rules.
+  The Android layout in 2.5 comes from AOSP build rules.
 - [x] Compare the two AArch64 builds on [Galaxy S21 FE, Android 15](appendices/first-block-s21-fe.md).
   Reproduce the loader, library and configuration failures separately.
 - [x] Review Chapter 2 together before continuing to Chapter 3.
@@ -63,6 +63,22 @@ Android already supply, and when should we build a tree or adapt the program?
   the ADB shell and from a test app. In the app both glibc builds received
   SIGSYS from set_robust_list. The Bionic build exited with status 0.
 - [x] Review Chapter 5 and the new transition from Section 4.5.
+- [x] Slow the pace of Chapter 5. Section 5.2 now follows a call into the
+  library, the ABI is defined in 5.5 before it is used, and 5.6 explains
+  threads and robust mutexes before the rejected call.
+- [x] Settle the reader. A hobbyist who could follow Linux From Scratch.
+  Its [prerequisites](https://www.linuxfromscratch.org/lfs/view/stable/prologue/prerequisites.html)
+  ask for the shell and installing software, not for C. Explain each C
+  program in words, and explain system calls, the dynamic linker, seccomp
+  and SELinux from the beginning. Do not teach the shell.
+- [x] Make the system call the thread of Part I. Show each thing before
+  naming it. A new Section 2.3 traces `first-block`, Chapter 4 follows the
+  order of the kernel's checks (seccomp before permissions and SELinux)
+  and Chapter 5 accounts for the calls we did not write. Check on a Debian
+  host by running the commands in 2.3. The program's own `openat` was
+  line 30 of the trace, after `set_robust_list` and `rseq`.
+- [x] Review Chapters 2, 4 and 5 after this revision, reading 2.2 to 2.4,
+  4.5, 5.1 and 5.6 in sequence.
 - [ ] Review Chapter 8 before preparing the Debian base system in Chapter 9.
 - [ ] Review the proposed case studies.
 - [ ] Map each old page to a chapter, reference entry or forwarding page.

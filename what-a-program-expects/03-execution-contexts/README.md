@@ -5,6 +5,10 @@ Now suppose a shell installs the file and an application tries to read
 it. Which properties of the file and of the calling process determine
 the outcome?
 
+The request itself has not changed. The program still issues `openat`
+with the same pathname. We now look at who is making the call, because
+the kernel takes that into account before it answers.
+
 We begin with an ordinary file permission check, then examine the
 identities under which Android applications and shell commands run.
 The final section shows how to record the credentials and security

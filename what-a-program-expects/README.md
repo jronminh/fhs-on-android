@@ -18,12 +18,22 @@ Once the program can locate the file, we must also consider whether it
 has permission to read it. On Android, SELinux policy applies even to processes
 running as root ([SELinux in Android](https://source.android.com/docs/security/features/selinux)).
 
-The first two chapters examine the layout a program expects and the
-facilities Android provides. The next two examine the process that makes
-a request and the checks that determine its outcome. The last examines
-the C library, which stands between most programs and the kernel and
-brings requirements of its own. We will use these distinctions in
-Part II when we choose the contents and location of a tree.
+Both questions come down to a request that the program makes to the
+kernel, known as a *system call*. The program asks for a file by name,
+and the kernel supplies it or refuses. Part I follows that request.
+
+| Chapter | Question |
+| --- | --- |
+| 1 | What does the name of a file refer to? |
+| 2 | How does a program ask the kernel for it? |
+| 3 | Who is asking? |
+| 4 | What can cause the request to be refused? |
+| 5 | Who makes the requests that the program's author did not write? |
+
+The answer to the last question is the C library, which stands between
+most programs and the kernel and brings requirements of its own. We will
+use these distinctions in Part II when we choose the contents and
+location of a tree.
 
 ## Contents
 
@@ -38,10 +48,11 @@ Part II when we choose the contents and location of a tree.
 ### [2. Android's kernel and userspace](02-android-kernel-and-userspace/README.md)
 
 - [2.1 The division of work between the kernel and userspace](02-android-kernel-and-userspace/2.1-kernel-and-userspace.md)
-- [2.2 The Linux system call interface](02-android-kernel-and-userspace/2.2-system-call-interface.md)
-- [2.3 Android's C library, dynamic linker and system utilities](02-android-kernel-and-userspace/2.3-android-libraries-and-tools.md)
-- [2.4 The Android filesystem layout](02-android-kernel-and-userspace/2.4-android-filesystem.md)
-- [2.5 Files and interfaces expected by GNU/Linux software](02-android-kernel-and-userspace/2.5-gnu-linux-requirements.md)
+- [2.2 Opening and reading a file](02-android-kernel-and-userspace/2.2-reading-a-file.md)
+- [2.3 System calls](02-android-kernel-and-userspace/2.3-system-calls.md)
+- [2.4 Android's C library, dynamic linker and system utilities](02-android-kernel-and-userspace/2.4-android-libraries-and-tools.md)
+- [2.5 The Android filesystem layout](02-android-kernel-and-userspace/2.5-android-filesystem.md)
+- [2.6 Files and interfaces expected by GNU/Linux software](02-android-kernel-and-userspace/2.6-gnu-linux-requirements.md)
 
 ### [3. Execution contexts for apps, the ADB shell and root](03-execution-contexts/README.md)
 
@@ -54,19 +65,20 @@ Part II when we choose the contents and location of a tree.
 ### [4. What the kernel and Android policy allow](04-kernel-and-android-policy/README.md)
 
 - [4.1 Kernel versions, configuration and available system calls](04-kernel-and-android-policy/4.1-kernel-features.md)
-- [4.2 File permissions and capability checks](04-kernel-and-android-policy/4.2-permissions-and-capabilities.md)
-- [4.3 SELinux domains, file labels and access rules](04-kernel-and-android-policy/4.3-selinux.md)
-- [4.4 System call filtering with seccomp](04-kernel-and-android-policy/4.4-seccomp.md)
+- [4.2 System call filtering with seccomp](04-kernel-and-android-policy/4.2-seccomp.md)
+- [4.3 File permissions and capability checks](04-kernel-and-android-policy/4.3-permissions-and-capabilities.md)
+- [4.4 SELinux domains, file labels and access rules](04-kernel-and-android-policy/4.4-selinux.md)
 - [4.5 Diagnosing a failed operation](04-kernel-and-android-policy/4.5-diagnosing-failures.md)
 
 ### [5. The C library and the execution environment](05-c-library/README.md)
 
 - [5.1 The work of a C library](05-c-library/5.1-role-of-libc.md)
-- [5.2 The GNU C Library and the software built on it](05-c-library/5.2-glibc.md)
-- [5.3 Bionic, Android's C library](05-c-library/5.3-bionic.md)
-- [5.4 Source compatibility and binary compatibility](05-c-library/5.4-source-and-binary-compatibility.md)
-- [5.5 System calls made before main](05-c-library/5.5-calls-before-main.md)
-- [5.6 Choosing a C library for a program](05-c-library/5.6-choosing-a-library.md)
+- [5.2 From a function call to a library](05-c-library/5.2-from-call-to-library.md)
+- [5.3 The GNU C Library and the software built on it](05-c-library/5.3-glibc.md)
+- [5.4 Bionic, Android's C library](05-c-library/5.4-bionic.md)
+- [5.5 Source compatibility and binary compatibility](05-c-library/5.5-source-and-binary-compatibility.md)
+- [5.6 System calls made before main](05-c-library/5.6-calls-before-main.md)
+- [5.7 Choosing a C library for a program](05-c-library/5.7-choosing-a-library.md)
 
 ---
 
