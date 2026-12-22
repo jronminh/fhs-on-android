@@ -37,9 +37,10 @@ several working systems.
 
 ## Contents
 
-Part I links to the chapter outlines. Links in later parts open material
-from the earlier guide. The [draft log](TODO.md)
-tracks the rewrite.
+Part I contains the first four chapters. Part II follows a reporting
+program through Chapters 5 to 7 and outlines Chapters 8 and 9.
+Links in later parts open material from the earlier guide. The
+[draft log](TODO.md) tracks the rewrite.
 
 ### [Part I — What a program expects](what-a-program-expects/README.md)
 
@@ -48,48 +49,52 @@ tracks the rewrite.
 3. [Execution contexts for apps, the ADB shell and root](what-a-program-expects/03-execution-contexts/README.md)
 4. [What the kernel and Android policy allow](what-a-program-expects/04-kernel-and-android-policy/README.md)
 
-### Part II — Building the tree
+### [Part II — Building the tree](building-the-tree/README.md)
 
-5. [A tree made from Android's own tools](_draft/tree/bionic.md)
-6. [Bringing a glibc userspace to the phone](_draft/tree/glibc.md)
-7. [Installing a Debian base system](_draft/recipes/debian-chroot-full.md)
-8. [Storage locations and persistence across updates](_draft/tree/durability.md)
+5. [A tree made from Android's own tools](building-the-tree/05-android-tools/README.md)
+6. [Bringing a glibc userspace to the phone](building-the-tree/06-glibc-userspace/README.md)
+7. [Building a small working userspace](building-the-tree/07-small-working-userspace/README.md)
+8. [Installing a Debian base system](building-the-tree/08-debian-base-system/README.md)
+9. [Storage locations and persistence across updates](building-the-tree/09-storage-and-persistence/README.md)
 
 ### Part III — Starting a program
 
-9. [Rebuilding for Android](_draft/methods/rebuild.md) and shipping native code in an APK
-10. [The loader, libraries and the first instruction](_draft/methods/loader.md)
-11. [Changing paths in a package](_draft/methods/patch-package.md)
-12. [Intercepting library calls](_draft/recipes/preload-shim.md) and [tracing system calls](_draft/methods/tracer.md)
-13. [Changing the root with chroot](_draft/methods/chroot.md), mount namespaces and virtual machines
+10. [Rebuilding for Android](_draft/methods/rebuild.md) and shipping native code in an APK
+11. [The loader, libraries and the first instruction](_draft/methods/loader.md)
+12. [Changing paths in a package](_draft/methods/patch-package.md)
+13. [Intercepting library calls](_draft/recipes/preload-shim.md) and [tracing system calls](_draft/methods/tracer.md)
+14. [Changing the root with chroot](_draft/methods/chroot.md), mount namespaces and virtual machines
 
 ### Part IV — Integration with Android
 
-14. [Users, groups and file ownership](_draft/methods/identity.md)
-15. [Mounts and shared storage](_draft/tree/root.md)
-16. [Devices, hardware and Android services](_draft/reference/devices.md)
-17. Networking and [communication between processes](_draft/recipes/memfd-shared-segment.md)
-18. [Detached processes](_draft/methods/shell-uid-daemon.md), [supervisors](_draft/recipes/supervisor.md) and Android restarts
+15. [Users, groups and file ownership](_draft/methods/identity.md)
+16. [Mounts and shared storage](_draft/tree/root.md)
+17. [Devices, hardware and Android services](_draft/reference/devices.md)
+18. Networking and [communication between processes](_draft/recipes/memfd-shared-segment.md)
+19. [Detached processes](_draft/methods/shell-uid-daemon.md), [supervisors](_draft/recipes/supervisor.md) and Android restarts
 
 ### Part V — Choosing a design
 
-19. Extensibility and software installation after deployment
-20. [The isolation scale](_draft/README.md#the-isolation-scale) and what each boundary separates
-21. [Measuring startup and running costs](_draft/reference/measure.md)
-22. [Comparing methods](_draft/methods/README.md) across build, deployment, execution and maintenance
+20. Extensibility and software installation after deployment
+21. [The isolation scale](_draft/README.md#the-isolation-scale) and what each boundary separates
+22. [Measuring startup and running costs](_draft/reference/measure.md)
+23. [Comparing methods](_draft/methods/README.md) across build, deployment, execution and maintenance
 
 ### Part VI — Systems in practice
 
-23. A native Android app built with the NDK
-24. Bionic Linux and Brew Me
-25. [deb-native](_draft/derivatives.md) and a Debian tree without root
-26. DCAU and a Debian chroot that shares Android resources
+24. A native Android app built with the NDK
+25. Bionic Linux and Brew Me
+26. [deb-native](_draft/derivatives.md) and a Debian tree without root
+27. DCAU and a Debian chroot that shares Android resources
 
 ## Appendices
 
 - Part I experiments on the Galaxy S21 FE — [two builds](appendices/first-block-s21-fe.md),
   [process credentials](appendices/credentials-s21-fe.md) and
   [file open requests](appendices/compare-open.md)
+- Part II experiments — [a reporting tree in the Android shell](appendices/android-report.md),
+  [a Debian shell on Android](appendices/debian-dash.md) and
+  [a three-command pipeline](appendices/debian-pipeline.md)
 
 - [Recipes](_draft/recipes/README.md) and [annotated examples](_draft/reference/examples.md)
 - [Failure catalogue](_draft/reference/limits.md)

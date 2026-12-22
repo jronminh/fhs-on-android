@@ -41,6 +41,22 @@ Android already supply, and when should we build a tree or adapt the program?
   [Compare openat and openat2](appendices/compare-open.md) on the S21 FE
   and Debian WSL. Restore and verify the test directory and file modes.
 - [x] Review Chapter 4 and the closing section of Part I together.
+- [x] Draft the [Part II introduction and outline](building-the-tree/README.md).
+  Insert a small working userspace before the Debian base system so readers
+  can study command lookup and cooperation separately from package management.
+- [x] Review the Part II outline before drafting Chapter 5.
+- [x] Draft [Chapter 5](building-the-tree/05-android-tools/README.md).
+  [S21 FE checks](appendices/android-report.md) reproduced the cursor
+  sequence 1, 2, 2, 3 and a missing template left the cursor at 3.
+- [x] Review Chapter 5 before proceeding to the glibc tree.
+- [x] Draft [Chapter 6](building-the-tree/06-glibc-userspace/README.md).
+  [Three S21 FE runs](appendices/debian-dash.md) used Debian dash and
+  Android sh with the same script and cursor. Each produced 1, 2, 2.
+- [x] Review Chapter 6 and select a three-command pipeline for Chapter 7.
+- [x] Draft [Chapter 7](building-the-tree/07-small-working-userspace/README.md).
+  [Two S21 FE runs](appendices/debian-pipeline.md) reproduced exit 127
+  before the launchers and the expected three sorted readings afterwards.
+- [ ] Review Chapter 7 before preparing the Debian base system in Chapter 8.
 - [ ] Review the proposed case studies.
 - [ ] Map each old page to a chapter, reference entry or forwarding page.
   Inventory published paths and cited anchors before moving material back.
