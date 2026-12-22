@@ -25,6 +25,14 @@ Android already supply, and when should we build a tree or adapt the program?
   `/etc` twice. Replacing `cd /etc` with `cd etc` failed at the last
   directory change (exit 1).
 - [x] Review Chapter 1 together before continuing to Chapter 2.
+- [x] Draft [Chapter 2](what-a-program-expects/02-android-kernel-and-userspace/README.md).
+  On Debian WSL (x86-64), compile the program in 2.2 and run the commands
+  in 2.3. The sample returned 39 bytes, a missing file failed at open
+  (exit 1), and /dev/null returned 0 bytes. All four ELF fields matched.
+  The Android layout in 2.4 comes from AOSP build rules.
+- [x] Compare the two AArch64 builds on [Galaxy S21 FE, Android 15](appendices/first-block-s21-fe.md).
+  Reproduce the loader, library and configuration failures separately.
+- [x] Review Chapter 2 together before continuing to Chapter 3.
 - [ ] Review the proposed case studies.
 - [ ] Map each old page to a chapter, reference entry or forwarding page.
   Inventory published paths and cited anchors before moving material back.
