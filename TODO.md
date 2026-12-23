@@ -162,7 +162,7 @@ Android already supply, and when should we build a tree or adapt the program?
   - Decided: the real examples behind Part VI are the owner's own repositories.
     Brew Me and Bionic Linux stand behind Chapter 26,
     [dn-runtime](https://github.com/jronminh/dn-runtime) behind Chapter 27 and
-    [DCAU](https://github.com/jronminh/debian-chroot-android-unified-userspace)
+    [DCAU](https://github.com/jronminh/DCAU)
     behind Chapter 28. The one behind Chapter 25 is not chosen.
   - Also to use:
     [open-android-router](https://github.com/jronminh/open-android-router), a
